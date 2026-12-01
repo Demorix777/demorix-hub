@@ -246,7 +246,40 @@ main {
   background: var(--panel);
   transition: transform .18s ease, border-color .18s ease, box-shadow .18s ease;
 }
-.card:hover, .card:focus-visible {
+.card-hit {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border-radius: inherit;
+}
+.card-hit:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+.dl {
+  position: absolute;
+  right: 14px;
+  bottom: 14px;
+  z-index: 3;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 10px;
+  border: 1px solid rgba(200, 255, 94, .45);
+  border-radius: 7px;
+  background: rgba(10, 12, 9, .9);
+  backdrop-filter: blur(4px);
+  color: var(--accent);
+  font-size: 10.5px;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  pointer-events: auto;
+  transition: background .15s, border-color .15s, transform .15s;
+}
+.dl:hover { background: var(--accent); border-color: var(--accent); color: #0a0c07; transform: translateY(-1px); }
+
+.card-body { position: relative; z-index: 2; pointer-events: none; }
+.card-body .dl { pointer-events: auto; }
+
+.card:hover, .card:focus-within {
   transform: translateY(-4px);
   border-color: rgba(200, 255, 94, .5);
   box-shadow: 0 18px 40px -22px rgba(0, 0, 0, .9), 0 0 0 1px rgba(200, 255, 94, .08);

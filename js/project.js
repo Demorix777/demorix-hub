@@ -77,15 +77,19 @@ function paint() {
   const loc = project[LANG] || project.ru;
   document.title = `${project.name} — DEMORIX`;
 
+  const dl = (typeof DOWNLOADS !== "undefined" && DOWNLOADS[project.slug]) || null;
   const actions = [];
+  if (dl) {
+    actions.push(`<a class="btn" href="${dl.url}" target="_blank" rel="noopener" download>${esc(s("download"))} · ${esc(dl.size)} ⤓</a>`);
+  }
   if (project.href) {
-    actions.push(`<a class="btn" href="${project.href}">${esc(s("openProject"))} →</a>`);
+    actions.push(`<a class="${dl ? "btn ghost" : "btn"}" href="${project.href}">${esc(s("openProject"))} →</a>`);
   }
   (EXTRA_LINKS[project.slug] || []).forEach((l) => {
     const cls = l.key === "download" ? "btn" : "btn ghost";
     actions.push(`<a class="${cls}" href="${l.url}" target="_blank" rel="noopener">${esc(s(l.key))} ↗</a>`);
   });
-  if (!project.href && !(EXTRA_LINKS[project.slug] || []).length) {
+  if (!project.href && !dl && !(EXTRA_LINKS[project.slug] || []).length) {
     actions.push(`<a class="btn ghost" href="./">${esc(s("back"))}</a>`);
   }
 
@@ -97,6 +101,7 @@ function paint() {
       <span class="pill accent">${esc(kindLabel(project.kind))}</span>
       <span class="pill">${esc(statusLabel(project.status))}</span>
       <span class="pill">${esc(project.year)}</span>
+      ${dl ? `<span class="pill accent">${esc(dl.os)} · ${esc(dl.size)}</span>` : ""}
     </div>
     <p class="detail-desc">${esc(loc.desc)}</p>
     <h2>${esc(s("what"))}</h2>
@@ -104,7 +109,7 @@ function paint() {
     <h2>${esc(s("stack"))}</h2>
     <div class="stack">${project.stack.map((x) => `<span>${esc(x)}</span>`).join("")}</div>
     <div class="actions">${actions.join("")}</div>
-    ${project.status === "local" ? `<p class="note">${esc(s("localNote"))}</p>` : ""}
+    ${!dl && !project.href ? `<p class="note">${esc(s("localNote"))}</p>` : ""}
   `;
 }
 

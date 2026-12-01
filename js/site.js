@@ -157,8 +157,10 @@ function matches(p) {
 function cardHTML(p) {
   const loc = p[LANG] || p.ru;
   const href = p.href || `project.html?p=${encodeURIComponent(p.slug)}`;
+  const dl = (typeof DOWNLOADS !== "undefined" && DOWNLOADS[p.slug]) || null;
   return `
-    <a class="card" href="${href}" data-slug="${p.slug}">
+    <article class="card" data-slug="${p.slug}">
+      <a class="card-hit" href="${href}" aria-label="${esc(p.name)}"></a>
       <div class="card-thumb">
         <img src="${p.thumb}" alt="${esc(p.name)}" loading="lazy" decoding="async">
         <span class="badge">${esc(kindLabel(p.kind))}</span>
@@ -174,8 +176,9 @@ function cardHTML(p) {
           <span>${esc(p.href ? t("open") : t("detail"))}</span>
           <span class="card-go">→</span>
         </div>
+        ${dl ? `<a class="dl" href="${dl.url}" target="_blank" rel="noopener" download>⤓ ${esc(dl.size)}</a>` : ""}
       </div>
-    </a>`;
+    </article>`;
 }
 
 function applyStatic() {

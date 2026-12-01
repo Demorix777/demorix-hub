@@ -480,6 +480,21 @@ const PROJECTS = [
   }
 ];
 
+/* Готовые сборки: прямые ссылки на файлы в Releases репозитория demorix-hub */
+const RELEASE = "https://github.com/Demorix777/demorix-hub/releases/download/v1.0/";
+
+const DOWNLOADS = {
+  demolixion: { url: RELEASE + "Demolixion-0.1-win64.exe", size: "39 МБ", os: "Windows x64" },
+  demolink: { url: RELEASE + "demolink-0.2.0-setup.exe", size: "153 МБ", os: "Windows x64" },
+  "age-of-ai": { url: RELEASE + "AgeOfAI2026-Setup.exe", size: "36 МБ", os: "Windows x64" },
+  lambdanet: { url: RELEASE + "lambdanet-source.zip", size: "0,5 МБ", os: "Node.js 18+" },
+  mobtalk: { url: RELEASE + "mobtalk-26.1.2-1.0.6.jar", size: "25 МБ", os: "Fabric 26.1.2" },
+  "backrooms-pack": { url: RELEASE + "backrooms-26.2-resourcepack.zip", size: "1,2 МБ", os: "Minecraft 26.2" },
+  "gmod-signal": { url: RELEASE + "gmod-signal-receiver-0.9.2.zip", size: "0,6 МБ", os: "Garry's Mod" },
+  "gmod-swep": { url: RELEASE + "gmod-weapon-scanner.zip", size: "5 КБ", os: "Garry's Mod" },
+  "completionist-app": { url: "https://github.com/Demorix777/completionist-releases/releases/latest/download/COMPLETIONIST-0.5.3-setup.exe", size: "25 МБ", os: "Windows" }
+};
+
 const KIND_LABEL = {
   game: { ru: "игра", en: "game", es: "juego" },
   site: { ru: "сайт", en: "site", es: "sitio" },
