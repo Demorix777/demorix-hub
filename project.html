@@ -13,11 +13,17 @@
 <div class="scan" aria-hidden="true"></div>
 
 <header class="top">
-  <a class="brand" href="./">
-    <span class="brand-mark">D</span>
-    <span class="brand-text">DEMORIX<i>//</i>PROJECTS</span>
+  <a class="brand" href="./" aria-label="demorix.dev">
+    <span class="brand-block">
+      <span class="wordmark"><span class="wm-main">demorix</span><span class="wm-tld">.dev</span></span>
+      <span class="wm-sub" id="wm-sub">каталог проектов</span>
+    </span>
   </a>
   <div class="top-tools">
+    <a class="coffee" id="coffee" href="#" target="_blank" rel="noopener" hidden>
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h13v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5V8z"/><path d="M17 9h2.4a2.4 2.4 0 0 1 0 4.8H17"/><path d="M6 21h11"/></svg>
+      <span>купи мне кофе</span>
+    </a>
     <div class="lang" role="group" aria-label="Language">
       <button type="button" data-lang="ru">RU</button>
       <button type="button" data-lang="en">EN</button>
@@ -38,6 +44,7 @@
   </div>
 </footer>
 
+<script src="js/config.js"></script>
 <script src="js/projects.js"></script>
 <script src="js/project.js"></script>
 </body>

@@ -6,6 +6,7 @@ const T = {
     openProject: "открыть проект", live: "живая версия", repo: "исходники", download: "скачать",
     localNote: "Проект живёт локально: сборка не выложена в открытый доступ. Описание и скриншоты — здесь, подробности по запросу.",
     notFound: "Такого проекта нет. Вернись к каталогу.",
+    catalogue: "каталог проектов", coffee: "купи мне кофе",
     year: "год", kind: "тип"
   },
   en: {
@@ -13,6 +14,7 @@ const T = {
     openProject: "open project", live: "live version", repo: "source", download: "download",
     localNote: "This project lives locally: the build is not public. Description and screenshots are here; details on request.",
     notFound: "No such project. Go back to the catalogue.",
+    catalogue: "project catalogue", coffee: "buy me a coffee",
     year: "year", kind: "kind"
   },
   es: {
@@ -20,6 +22,7 @@ const T = {
     openProject: "abrir proyecto", live: "versión en vivo", repo: "código", download: "descargar",
     localNote: "El proyecto vive en local: la build no es pública. Aquí están la descripción y las capturas; detalles a pedido.",
     notFound: "Ese proyecto no existe. Vuelve al catálogo.",
+    catalogue: "catálogo de proyectos", coffee: "invítame un café",
     year: "año", kind: "tipo"
   }
 };
@@ -63,8 +66,22 @@ const project = PROJECTS.find((p) => p.slug === slug);
 function kindLabel(k) { return (KIND_LABEL[k] && KIND_LABEL[k][LANG]) || k; }
 function statusLabel(k) { return (STATUS_LABEL[k] && STATUS_LABEL[k][LANG]) || k; }
 
+function wireCoffee() {
+  const a = document.getElementById("coffee");
+  const sub = document.getElementById("wm-sub");
+  if (sub) sub.textContent = s("catalogue");
+  const span = a && a.querySelector("span");
+  if (span) span.textContent = s("coffee");
+  if (!a) return;
+  const url = (window.SITE && window.SITE.donateUrl) || "";
+  if (!url) { a.hidden = true; return; }
+  a.href = url;
+  a.hidden = false;
+}
+
 function paint() {
   document.documentElement.lang = LANG;
+  wireCoffee();
   document.querySelectorAll(".lang button").forEach((b) => b.classList.toggle("on", b.dataset.lang === LANG));
   if (localStorage.getItem("hub_scan") === "1") document.body.classList.add("scan-on");
 

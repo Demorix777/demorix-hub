@@ -2,7 +2,9 @@
 
 const I18N = {
   ru: {
-    docTitle: "DEMORIX // ПРОЕКТЫ",
+    docTitle: "demorix.dev — каталог проектов",
+    catalogue: "каталог проектов",
+    coffee: "купи мне кофе",
     eyebrow: "{{n}} проектов · 2025—2026",
     h1a: "Всё, что я собрал.",
     h1b: "Нажми — откроется.",
@@ -32,7 +34,9 @@ const I18N = {
     localNote: "Проект живёт локально: сборка не выложена в открытый доступ. Описание и скриншоты — здесь, подробности по запросу."
   },
   en: {
-    docTitle: "DEMORIX // PROJECTS",
+    docTitle: "demorix.dev — project catalogue",
+    catalogue: "project catalogue",
+    coffee: "buy me a coffee",
     eyebrow: "{{n}} projects · 2025—2026",
     h1a: "Everything I built.",
     h1b: "Click it — it opens.",
@@ -62,7 +66,9 @@ const I18N = {
     localNote: "This project lives locally: the build is not public. Description and screenshots are here; details on request."
   },
   es: {
-    docTitle: "DEMORIX // PROYECTOS",
+    docTitle: "demorix.dev — catálogo de proyectos",
+    catalogue: "catálogo de proyectos",
+    coffee: "invítame un café",
     eyebrow: "{{n}} proyectos · 2025—2026",
     h1a: "Todo lo que construí.",
     h1b: "Pulsa y se abre.",
@@ -181,6 +187,15 @@ function cardHTML(p) {
     </article>`;
 }
 
+function wireCoffee() {
+  const a = document.getElementById("coffee");
+  if (!a) return;
+  const url = (window.SITE && window.SITE.donateUrl) || "";
+  if (!url) { a.hidden = true; return; }
+  a.href = url;
+  a.hidden = false;
+}
+
 function applyStatic() {
   document.querySelectorAll("[data-i18n]").forEach((el) => {
     const val = t(el.dataset.i18n);
@@ -231,6 +246,7 @@ function setLang(lang) {
     b.classList.toggle("on", b.dataset.lang === lang);
   });
   applyStatic();
+  wireCoffee();
   renderStats();
   renderChips();
   render();

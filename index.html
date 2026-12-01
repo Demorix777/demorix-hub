@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>DEMORIX // ПРОЕКТЫ</title>
+<title>demorix.dev — каталог проектов</title>
 <meta name="description" content="Все проекты Demorix777: игры, сайты, приложения и моды. Нажми на карточку — откроется проект.">
-<meta property="og:title" content="DEMORIX // ПРОЕКТЫ">
-<meta property="og:description" content="Игры, сайты, приложения и моды в одном месте.">
+<meta property="og:title" content="demorix.dev — каталог проектов">
+<meta property="og:description" content="Игры, сайты, приложения и моды в одном месте. Нажми на карточку — откроется.">
 <meta property="og:type" content="website">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%230a0b0c'/><text x='16' y='23' font-family='monospace' font-size='18' fill='%23c8ff5e' text-anchor='middle'>D</text></svg>">
 <link rel="stylesheet" href="css/style.css">
@@ -16,12 +16,18 @@
 <div class="scan" aria-hidden="true"></div>
 
 <header class="top">
-  <a class="brand" href="./" data-logo>
-    <span class="brand-mark">D</span>
-    <span class="brand-text">DEMORIX<i>//</i>PROJECTS</span>
+  <a class="brand" href="./" data-logo aria-label="demorix.dev">
+    <span class="brand-block">
+      <span class="wordmark"><span class="wm-main">demorix</span><span class="wm-tld">.dev</span><i class="wm-caret" aria-hidden="true"></i></span>
+      <span class="wm-sub" data-i18n="catalogue">каталог проектов</span>
+    </span>
   </a>
   <div class="top-tools">
     <span class="counter" id="counter"></span>
+    <a class="coffee" id="coffee" href="#" target="_blank" rel="noopener" hidden>
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h13v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5V8z"/><path d="M17 9h2.4a2.4 2.4 0 0 1 0 4.8H17"/><path d="M6 21h11"/></svg>
+      <span data-i18n="coffee">купи мне кофе</span>
+    </a>
     <div class="lang" role="group" aria-label="Language">
       <button type="button" data-lang="ru" class="on">RU</button>
       <button type="button" data-lang="en">EN</button>
@@ -71,6 +77,7 @@
   <p class="foot-note" data-i18n="foot">Сайт-каталог: всё остальное — по клику на карточку.</p>
 </footer>
 
+<script src="js/config.js"></script>
 <script src="js/projects.js"></script>
 <script src="js/site.js"></script>
 </body>
