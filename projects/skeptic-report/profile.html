@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>THE SKEPTIC REPORT // Личное дело сотрудника</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=VT323&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/app.css">
+  <style>
+    [data-drop] { border: 2px dashed #808080; background: #fff; transition: background .15s, border-color .15s; }
+    [data-drop]:hover { border-color: #0a246a; }
+    [data-drop].drop-active { background: #ffffe1; border-color: #0a246a; }
+    [data-drop].is-busy { opacity: .55; pointer-events: none; }
+  </style>
+</head>
+<body class="p-1 sm:p-2.5 min-h-screen flex flex-col">
+
+  <div class="win-outset bg-[#c0c0c0] max-w-5xl mx-auto w-full mb-2 flex-1 flex flex-col">
+    <!-- TITLE BAR -->
+    <div class="title-bar-active px-2 py-1 flex justify-between items-center font-bold text-xs select-none">
+      <div class="flex items-center gap-1.5">
+        <span>🗂</span>
+        <span>THE SKEPTIC REPORT // ЛИЧНОЕ ДЕЛО СОТРУДНИКА</span>
+      </div>
+      <div class="flex gap-1">
+        <span id="modeBadge" class="text-[9px] bg-amber-600 text-white px-1.5 py-0.5 font-mono">DEMO</span>
+        <a href="index.html" class="win-btn text-black no-underline px-2 py-0 text-[10px] leading-4">◀ В архив</a>
+        <a id="adminLink" href="admin.html" class="win-btn text-black no-underline px-2 py-0 text-[10px] leading-4 hidden">🛡 Админка</a>
+      </div>
+    </div>
+
+    <div id="profileRoot" class="p-2 flex-1">
+      <div class="text-center text-slate-600 font-mono text-xs py-10">ЗАГРУЗКА ЛИЧНОГО ДЕЛА...</div>
+    </div>
+  </div>
+
+  <div class="max-w-5xl mx-auto w-full text-[10px] font-mono text-slate-400 px-2 flex justify-between">
+    <span>THE SKEPTIC REPORT v2.1 // PERSONNEL FILE</span>
+    <span id="profileFooterRight">RLS: профиль правит владелец, роли — только admin</span>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="assets/js/config.js"></script>
+  <script src="assets/js/i18n-dict.js"></script>
+  <script src="assets/js/i18n.js"></script>
+  <script src="assets/js/audio.js"></script>
+  <script src="assets/js/seed.js"></script>
+  <script src="assets/js/store.js"></script>
+  <script src="assets/js/accounts.js"></script>
+  <script src="assets/js/emotes.js"></script>
+  <script src="assets/js/cosmetics.js"></script>
+  <script src="assets/js/settings.js"></script>
+  <script src="assets/js/social.js"></script>
+  <script src="assets/js/profile.js"></script>
+<script src="../../js/hub-back.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,767 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>THE SKEPTIC REPORT // Полевой архив аномалий</title>
+  <meta name="description" content="The Skeptic Report — полевые отчёты, многостраничные досье и статьи из игровых вселенных. Оценки, комментарии, звуки, модерация. Эстетика Windows 2000 / Source Engine.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="THE SKEPTIC REPORT // Полевой архив аномалий">
+  <meta property="og:description" content="Архив полевых отчётов и досье: Voices of the Void, Half-Life, Lethal Company, STALKER.">
+  <meta property="og:image" content="assets/img/starfield.jpg">
+  <meta name="theme-color" content="#1c2118">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=VT323&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/app.css">
+  <link rel="stylesheet" href="assets/css/intro.css">
+</head>
+<body class="p-1 sm:p-2.5 min-h-screen flex flex-col justify-between">
+
+  <!-- SVG-спрайт пиксельных иконок станции -->
+  <svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+    <symbol id="ico-report" viewBox="0 0 16 16"><path d="M3 1h7l3 3v11H3V1zm7 0v3h3" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M5 7h6M5 9.5h6M5 12h4" stroke="currentColor" stroke-width="1.2"/></symbol>
+    <symbol id="ico-user" viewBox="0 0 16 16"><circle cx="8" cy="5" r="3" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M2 15c0-3.3 2.7-5 6-5s6 1.7 6 5" fill="none" stroke="currentColor" stroke-width="1.4"/></symbol>
+    <symbol id="ico-dossier" viewBox="0 0 16 16"><path d="M1 4h5l1 2h8v9H1V4z" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M1 7h14" stroke="currentColor" stroke-width="1.2"/></symbol>
+    <symbol id="ico-game" viewBox="0 0 16 16"><rect x="1" y="5" width="14" height="8" rx="2" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M4 9h2M5 8v2M10.5 8.5h.01M12 10h.01" stroke="currentColor" stroke-width="1.6"/></symbol>
+    <symbol id="ico-article" viewBox="0 0 16 16"><path d="M2 2h9l3 3v9H2V2z" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M4.5 6h7M4.5 8.5h7M4.5 11h4" stroke="currentColor" stroke-width="1.1"/></symbol>
+    <symbol id="ico-admin" viewBox="0 0 16 16"><circle cx="8" cy="8" r="2.4" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M8 1v2.2M8 12.8V15M1 8h2.2M12.8 8H15M3 3l1.6 1.6M11.4 11.4L13 13M13 3l-1.6 1.6M4.6 11.4L3 13" stroke="currentColor" stroke-width="1.3"/></symbol>
+    <symbol id="ico-export" viewBox="0 0 16 16"><path d="M8 1v9M5 7l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M2 11v3h12v-3" fill="none" stroke="currentColor" stroke-width="1.4"/></symbol>
+    <symbol id="ico-reset" viewBox="0 0 16 16"><path d="M3 8a5 5 0 1 1 1.7 3.8" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M2 3v4h4" fill="none" stroke="currentColor" stroke-width="1.4"/></symbol>
+    <symbol id="ico-search" viewBox="0 0 16 16"><circle cx="7" cy="7" r="4.4" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M10.4 10.4L15 15" stroke="currentColor" stroke-width="1.6"/></symbol>
+    <symbol id="ico-plus" viewBox="0 0 16 16"><path d="M8 2v12M2 8h12" stroke="currentColor" stroke-width="2"/></symbol>
+    <symbol id="ico-star" viewBox="0 0 16 16"><path d="M8 1l2 4.6 4.8.4-3.6 3.2 1.1 4.8L8 11.6 3.7 14l1.1-4.8L1.2 6l4.8-.4L8 1z" fill="currentColor"/></symbol>
+    <symbol id="ico-sound" viewBox="0 0 16 16"><path d="M2 6h3l4-3v10L5 10H2V6z" fill="currentColor"/><path d="M11 5.5c1.3 1.4 1.3 3.6 0 5M13 3.5c2.3 2.5 2.3 6.5 0 9" fill="none" stroke="currentColor" stroke-width="1.2"/></symbol>
+    <symbol id="ico-emoji" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6.6" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M5 9.5c.8 1.2 1.8 1.8 3 1.8s2.2-.6 3-1.8" fill="none" stroke="currentColor" stroke-width="1.4"/><circle cx="5.8" cy="6" r=".9" fill="currentColor"/><circle cx="10.2" cy="6" r=".9" fill="currentColor"/></symbol>
+    <symbol id="ico-palette" viewBox="0 0 16 16"><path d="M8 1.5a6.5 6.5 0 1 0 0 13c1 0 1.4-.6 1.4-1.3 0-.8-.6-1.2-.6-1.9 0-.6.5-1.1 1.2-1.1h1.2A2.8 2.8 0 0 0 14 7.4C14 4 11.3 1.5 8 1.5z" fill="none" stroke="currentColor" stroke-width="1.2"/><circle cx="5" cy="6" r="1" fill="currentColor"/><circle cx="8" cy="4.6" r="1" fill="currentColor"/><circle cx="11" cy="6" r="1" fill="currentColor"/><circle cx="4.6" cy="9.4" r="1" fill="currentColor"/></symbol>
+    <symbol id="ico-flag" viewBox="0 0 16 16"><path d="M3 1v14" stroke="currentColor" stroke-width="1.6"/><path d="M3 2h9l-1.6 3L12 8H3V2z" fill="none" stroke="currentColor" stroke-width="1.3"/></symbol>
+    <symbol id="ico-lock" viewBox="0 0 16 16"><rect x="3" y="7" width="10" height="8" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M5.5 7V4.6a2.5 2.5 0 0 1 5 0V7" fill="none" stroke="currentColor" stroke-width="1.4"/></symbol>
+  </svg>
+
+  <!-- DEMO BANNER -->
+  <div id="demoBanner" class="fixed bottom-2 right-2 z-40 win-outset bg-[#ffffe1] text-black px-2 py-1 text-[10px] font-mono max-w-[230px] leading-snug">
+    <button onclick="document.getElementById('demoBanner').remove()" class="absolute -top-1 -right-1 w-4 h-4 win-btn text-[9px] leading-none p-0" title="Скрыть">✕</button>
+    ⚠ DEMO MODE — данные и аккаунты локальные.<br>
+    Supabase подключается в <b>assets/js/config.js</b>.
+  </div>
+
+  <!-- TOP DESKTOP WINDOW -->
+  <div class="win-outset bg-[#c3c6bd] max-w-7xl mx-auto w-full mb-2" id="mainWindow">
+
+    <!-- Title Bar -->
+    <div id="topTitleBar" class="title-bar-active px-2 py-1 flex justify-between items-center select-none font-bold text-xs">
+      <div class="flex items-center gap-1.5 min-w-0">
+        <span class="w-4 h-4 bg-[#ffb000] text-black font-mono flex items-center justify-center text-[10px] font-bold border border-black shrink-0">λ</span>
+        <span class="exe-name tracking-wide truncate">C:\ARCHIVE\SKEPTIC_REPORT_EXPLORER.EXE</span>
+        <span class="title-chip hidden sm:inline">THE SKEPTIC REPORT</span>
+      </div>
+      <div class="flex gap-1 items-center shrink-0">
+        <button onclick="event.stopPropagation();playWinClick()" class="w-4 h-4 win-btn flex items-center justify-center text-[9px] font-bold">_</button>
+        <button onclick="event.stopPropagation();playWinClick()" class="w-4 h-4 win-btn flex items-center justify-center text-[9px] font-bold">□</button>
+        <button onclick="event.stopPropagation();playWinClick()" class="w-4 h-4 win-btn flex items-center justify-center text-[9px] font-bold text-red-700">✕</button>
+      </div>
+    </div>
+
+    <!-- Menu Bar -->
+    <div class="menubar select-none" id="mainMenubar">
+      <div class="menubar-group">
+        <button type="button" class="menubar-btn" onclick="toggleMenu(this)">Файл</button>
+        <div class="menu-drop">
+          <div class="menu-head">АРХИВ</div>
+          <button type="button" class="menu-row" onclick="closeMenus();openNewModal()"><svg class="ico"><use href="#ico-report"/></svg>Новый отчёт / досье<span class="menu-hint">N</span></button>
+          <button type="button" class="menu-row" onclick="closeMenus();exportDataJSON()"><svg class="ico"><use href="#ico-export"/></svg>Экспорт базы<span class="menu-hint">JSON</span></button>
+          <button type="button" class="menu-row" onclick="closeMenus();resetToDefault()"><svg class="ico"><use href="#ico-reset"/></svg>Сброс / перечитать базу</button>
+          <div class="menu-sep"></div>
+          <div class="menu-head">СЕАНС</div>
+          <button type="button" class="menu-row" onclick="closeMenus();openProfileModal()"><svg class="ico"><use href="#ico-user"/></svg>Личный кабинет</button>
+          <a class="menu-row text-black no-underline" href="profile.html"><svg class="ico"><use href="#ico-dossier"/></svg>Мой профиль</a>
+        </div>
+      </div>
+
+      <div class="menubar-group">
+        <button type="button" class="menubar-btn" onclick="toggleMenu(this)">Архив</button>
+        <div class="menu-drop">
+          <button type="button" class="menu-row" onclick="closeMenus();openArticlesModal()"><svg class="ico"><use href="#ico-article"/></svg>Статьи</button>
+          <button type="button" class="menu-row" onclick="closeMenus();openGameProposalModal()"><svg class="ico"><use href="#ico-game"/></svg>Предложить игру</button>
+          <div class="menu-sep"></div>
+          <div class="menu-head">ФИЛЬТРЫ</div>
+          <button type="button" class="menu-row" onclick="closeMenus();filterByThreat('ALL')">Все дела</button>
+          <button type="button" class="menu-row" onclick="closeMenus();filterByThreat('LETHAL')">Груз 200</button>
+          <button type="button" class="menu-row" onclick="closeMenus();filterByThreat('SAFE')">0% НЛО / скепсис</button>
+          <button type="button" class="menu-row" onclick="closeMenus();filterOnlyMyDocs()">Только мои записи</button>
+        </div>
+      </div>
+
+      <div class="menubar-group">
+        <button type="button" class="menubar-btn" onclick="toggleMenu(this)">Профиль</button>
+        <div class="menu-drop">
+          <a class="menu-row text-black no-underline" href="profile.html"><svg class="ico"><use href="#ico-dossier"/></svg>Моё личное дело</a>
+          <button type="button" class="menu-row" onclick="closeMenus();openProfileModal()"><svg class="ico"><use href="#ico-user"/></svg>Вход / кабинет</button>
+          <button type="button" class="menu-row" onclick="closeMenus();Social.openSearch()"><svg class="ico"><use href="#ico-user"/></svg>Поиск сотрудников</button>
+          <button type="button" class="menu-row" onclick="closeMenus();Social.openFriends()"><svg class="ico"><use href="#ico-user"/></svg>Мои друзья</button>
+          <button type="button" class="menu-row" onclick="closeMenus();Cosmetics.openLibrary()"><svg class="ico"><use href="#ico-palette"/></svg>Библиотека фонов</button>
+          <button type="button" class="menu-row" onclick="closeMenus();Cosmetics.openEvents()"><svg class="ico"><use href="#ico-flag"/></svg>Ивенты и призы</button>
+          <div class="menu-sep"></div>
+          <a class="menu-row text-black no-underline" href="admin.html"><svg class="ico"><use href="#ico-admin"/></svg>Админка</a>
+          <button type="button" id="secretTabBtn" class="menu-row hidden font-bold" onclick="closeMenus();Cosmetics.openSecretTab()"><svg class="ico"><use href="#ico-lock"/></svg>Секретный сектор</button>
+        </div>
+      </div>
+
+      <div class="menubar-group">
+        <button type="button" class="menubar-btn" onclick="toggleMenu(this)">Вид</button>
+        <div class="menu-drop">
+          <div class="menu-head">ЗВУК</div>
+          <button type="button" class="menu-row" onclick="closeMenus();toggleAudio()">Звук интерфейса вкл / выкл<span class="menu-hint">SB</span></button>
+          <button type="button" class="menu-row" onclick="closeMenus();toggleAmbience()">Гул обсерватории</button>
+          <button type="button" class="menu-row" onclick="closeMenus();playIntroSound()"><svg class="ico"><use href="#ico-sound"/></svg>Звук запуска Windows</button>
+          <div class="menu-sep"></div>
+          <button type="button" class="menu-row" onclick="closeMenus();replayIntro()">Повторить интро</button>
+          <div class="menu-sep"></div>
+          <button type="button" class="menu-row" onclick="closeMenus();openSiteSettings()">
+            <svg class="ico"><use href="#ico-admin"/></svg>Настройки сайта<span class="menu-hint">название, звуки</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Language / Audio / User -->
+      <div class="ml-auto flex items-center gap-2 text-xs flex-wrap justify-end">
+        <div class="lang-switch" id="langSwitch" title="Язык интерфейса / Language / Idioma">
+          <button type="button" data-lang="ru">RU</button>
+          <button type="button" data-lang="en">EN</button>
+          <button type="button" data-lang="es">ES</button>
+        </div>
+        <div id="currentUserBadge" onclick="openProfileModal()" title="Личный кабинет" class="win-btn flex items-center gap-1.5 cursor-pointer py-0.5 whitespace-nowrap shrink-0 flex-nowrap">
+          <span id="userAvatarIco" class="text-sm">👤</span>
+          <span id="userNameLabel" class="font-bold text-slate-800" data-no-i18n>Гость</span>
+          <span id="userRoleTag" class="rank-badge rank-rookie hidden sm:inline-block">GUEST</span>
+        </div>
+        <button type="button" onclick="openSiteSettings()" class="win-btn flex items-center gap-1 py-0.5 px-1.5 text-black" title="Настройки сайта">
+          <svg class="ico"><use href="#ico-admin"/></svg><span class="hidden sm:inline">Настройки</span>
+        </button>
+        <a href="profile.html" id="headerProfileLink" class="win-btn flex items-center gap-1 py-0.5 px-1.5 text-black no-underline whitespace-nowrap" title="Моё личное дело">
+          <svg class="ico"><use href="#ico-dossier"/></svg><span class="hidden sm:inline">Профиль</span>
+        </a>
+        <button id="soundBadge" onclick="toggleAudio()" class="px-1.5 py-0.5 border border-black bg-emerald-300 text-black font-mono text-[10px]">AUDIO: ON</button>
+      </div>
+    </div>
+
+    <!-- Sub Toolbar -->
+    <div class="p-2 border-b border-[#808080] bg-[#c3c6bd] flex flex-wrap gap-2 items-center text-xs">
+      <button onclick="openNewModal()" class="win-btn font-bold text-emerald-950 flex items-center gap-1">
+        <svg class="ico text-emerald-700"><use href="#ico-plus"/></svg> Новый отчёт / Досье-книга
+      </button>
+      <div class="flex gap-1">
+        <button onclick="filterByThreat('ALL')" class="win-btn">Все дела</button>
+        <button onclick="filterByThreat('LETHAL')" class="win-btn text-red-800 font-bold">Груз 200</button>
+        <button onclick="filterByThreat('SAFE')" class="win-btn text-green-800">0% НЛО / Скепсис</button>
+      </div>
+
+      <div class="flex-1 flex items-center gap-1 min-w-[210px]">
+        <span class="text-slate-700">Адрес:</span>
+        <div class="win-inset flex-1 px-1.5 py-0.5 text-xs text-slate-800 bg-white flex items-center truncate">
+          <span class="text-slate-500 font-mono">TSR://ARCHIVES/</span>
+          <span id="currentPathText" class="font-bold ml-1 text-black">VOICES_OF_THE_VOID</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Main Workspace -->
+    <div class="grid grid-cols-1 md:grid-cols-12 min-h-[580px] bg-[#d4d0c8]">
+
+      <!-- Left Panel -->
+      <aside class="order-2 md:order-1 md:col-span-3 p-2 border-r border-[#808080] bg-[#ffffff] win-inset m-1 overflow-y-auto max-h-[300px] md:max-h-none">
+        <div class="text-[11px] font-bold text-slate-700 mb-1 uppercase border-b border-slate-300 pb-1 flex justify-between">
+          <span>Секторы вселенных</span>
+          <span class="font-mono text-[9px] bg-slate-200 px-1">DIR</span>
+        </div>
+        <div class="text-[10px] text-slate-500 mb-1.5 leading-tight">
+          Папка = игра. Иконка слева — игра, число справа — сколько в ней отчётов.
+        </div>
+
+        <ul class="space-y-1 text-xs select-none" id="universeFolderList">
+          <li class="text-slate-500 italic px-2">Загрузка вселенных...</li>
+        </ul>
+
+        <!-- Personal Filter Switcher -->
+        <div class="mt-3 p-1.5 bg-[#eef2e6] border border-slate-300 text-xs">
+          <div class="font-bold text-slate-800 mb-1 flex items-center gap-1">
+            <svg class="ico"><use href="#ico-user"/></svg> Мои материалы:
+          </div>
+          <button onclick="filterOnlyMyDocs()" class="win-btn w-full text-left text-[11px] mb-1">
+            Показать только мои записи
+          </button>
+          <button onclick="clearMyDocsFilter()" class="win-btn w-full text-left text-[11px]">
+            Показать все отчёты
+          </button>
+        </div>
+
+        <!-- Source Engine VGUI Status -->
+        <div class="mt-3 vgui-panel p-2 text-[11px] font-console">
+          <div class="text-white font-bold border-b border-[#627557] pb-0.5 mb-1 flex items-center justify-between">
+            <span>VGUI_STATUS</span>
+            <span class="led"></span>
+          </div>
+          <div>ACTIVE NODE: <span id="vguiStatusText">ALPHA_ONLINE</span></div>
+          <div>IN SECTOR: <span id="docsCountBadge">0</span> ДОК.</div>
+          <div class="text-[9px] text-[#ffb000]/70 mt-1">RATE: 100000 &bull; CMD: 66</div>
+        </div>
+
+        <div class="mt-3 text-center border-t border-slate-300 pt-2 text-[10px] text-slate-500 font-mono">
+          <div class="bg-black text-amber-400 px-2 py-0.5 inline-block border border-black mb-1">
+            VISITORS: 005481
+          </div>
+          <div id="secretBadge" class="hidden mt-1 text-[9px] bg-[#4a1d63] text-[#f0dcff] px-1 py-0.5 border border-black tracking-widest">
+            АРГЕМИЯ РЯДОМ
+          </div>
+          <div>OPTIMIZED FOR IE 6 / STEAM BROWSER</div>
+        </div>
+      </aside>
+
+      <!-- Center: Explorer & Dossier -->
+      <section class="order-1 md:order-2 md:col-span-9 p-2 flex flex-col gap-2">
+
+        <!-- Live Search -->
+        <div class="win-inset bg-white p-1.5 flex flex-wrap gap-2 items-center text-xs">
+          <div class="flex items-center gap-1 flex-1 min-w-[200px]">
+            <svg class="ico text-slate-600"><use href="#ico-search"/></svg>
+            <span class="text-slate-600 font-bold">Поиск:</span>
+            <input type="text" id="liveSearchInput" oninput="renderIncidentList()" placeholder="Поиск по названию, автору или содержанию..." class="w-full border border-slate-400 px-1.5 py-0.5 text-xs focus:outline-none">
+          </div>
+          <div class="flex items-center gap-1">
+            <span class="text-slate-600">Сортировка:</span>
+            <select id="sortSelect" onchange="renderIncidentList()" class="border border-slate-400 text-xs px-1 py-0.5 bg-slate-100">
+              <option value="oldest">По порядку (хронология)</option>
+              <option value="newest">Сначала новые</option>
+              <option value="rating">По рейтингу ★</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Split Grid -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-2 flex-1">
+
+          <!-- Incidents List -->
+          <div class="lg:col-span-5 win-inset bg-white p-1 overflow-y-auto max-h-[620px]">
+            <table class="w-full text-left text-xs border-collapse">
+              <thead class="bg-[#e4e0d8] border-b border-slate-400 text-[11px] text-slate-700 sticky top-0">
+                <tr>
+                  <th class="p-1 border-r border-slate-300">Файл / Дело</th>
+                  <th class="p-1 border-r border-slate-300">Автор</th>
+                  <th class="p-1">★</th>
+                </tr>
+              </thead>
+              <tbody id="incidentsTableBody">
+                <!-- Injected via JS -->
+              </tbody>
+            </table>
+          </div>
+
+          <!-- Dossier Reader -->
+          <div class="lg:col-span-7 flex flex-col">
+            <div id="dossierSheetContainer" class="paper-sheet p-3.5 sm:p-5 text-black flex-1 border border-[#b8af94] relative overflow-y-auto max-h-[620px]">
+              <!-- Content rendered via JS -->
+            </div>
+          </div>
+        </div>
+
+      </section>
+    </div>
+
+    <!-- Bottom Status Bar -->
+    <div class="bg-[#c3c6bd] border-t border-[#808080] p-1 text-[11px] flex flex-wrap justify-between items-center text-slate-800 select-none gap-2">
+      <div class="flex gap-4 flex-wrap">
+        <span id="statusFileSelected">Файл: —</span>
+        <span id="pageIndicatorFooter">СТРАНИЦА: 1/1</span>
+        <span>СЕТЬ: SKEPTIC-LAN</span>
+        <span class="presence-pill" title="Открытые окна архива"><span class="dot"></span>ОНЛАЙН: <b id="onlineCount">1</b></span>
+      </div>
+      <div class="font-mono text-[10px] text-slate-600 flex items-center gap-2">
+        <span>AUTH: <span id="footerAuthUser" data-no-i18n>Гость [GUEST]</span></span>
+        <button id="ambienceToggle" onclick="toggleAmbience()" class="win-btn text-[9px] px-1 py-0" title="Гул обсерватории">AMBIENCE</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: ADD / EDIT INCIDENT -->
+  <div id="newReportModal" class="fixed inset-0 bg-black/75 z-50 hidden flex items-center justify-center p-2 sm:p-4 overflow-y-auto">
+    <div class="win-outset bg-[#c3c6bd] max-w-2xl w-full p-1 text-xs max-h-[92vh] flex flex-col">
+
+      <div class="title-bar-active px-2 py-1 flex justify-between items-center font-bold text-xs select-none">
+        <div class="flex items-center gap-1.5">
+          <svg class="ico"><use href="#ico-report"/></svg>
+          <span id="modalFormHeader">СОЗДАНИЕ ДОКУМЕНТА / МНОГОСТРАНИЧНОЙ КНИГИ</span>
+        </div>
+        <button onclick="closeNewModal()" class="w-4 h-4 win-btn flex items-center justify-center text-[10px] font-bold text-black leading-none">✕</button>
+      </div>
+
+      <form id="incidentForm" onsubmit="handleFormSubmit(event)" class="p-3 space-y-3 bg-[#c3c6bd] overflow-y-auto flex-1">
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+          <div>
+            <label class="block font-bold text-slate-800 mb-0.5">Сектор / Вселенная:</label>
+            <select id="formUniverse" class="w-full win-inset p-1 bg-white text-xs">
+              <option value="votv">Загрузка вселенных...</option>
+            </select>
+            <div class="text-[10px] text-slate-600 mt-1">
+              Нет нужной игры?
+              <button type="button" onclick="openGameProposalModal()" class="underline text-emerald-900 font-bold">Предложить вселенную</button>
+            </div>
+          </div>
+          <div>
+            <label class="block font-bold text-slate-800 mb-0.5">Дата / Время / Смена:</label>
+            <input type="text" id="formDate" required placeholder="напр. День 3 // 04:12 // Ночь" class="w-full win-inset p-1 bg-white text-xs">
+            <div class="flex items-center gap-1 mt-1">
+              <input type="date" id="formDateReal" onchange="applyReportDate(this.value)" title="Вставить реальную дату" class="win-inset p-0.5 text-[10px] bg-white">
+              <span class="text-[10px] text-slate-600">← реальная дата</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+          <div>
+            <label class="block font-bold text-slate-800 mb-0.5">Автор (Ваш профиль):</label>
+            <input type="text" id="formAuthor" readonly class="w-full win-inset p-1 bg-slate-100 text-xs font-bold text-slate-700">
+          </div>
+          <div>
+            <label class="block font-bold text-slate-800 mb-0.5">Ваш статус сотрудника:</label>
+            <div class="flex gap-1">
+              <input type="text" id="formStatus" required placeholder="напр. СКЕПТИК НА СМЕНЕ" class="w-full win-inset p-1 bg-white text-xs">
+              <select id="formStatusColor" class="win-inset bg-white text-xs px-1">
+                <option value="green">Зеленый</option>
+                <option value="red">Красный</option>
+                <option value="amber">Оранжевый</option>
+                <option value="blue">Синий</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <label class="block font-bold text-slate-800 mb-0.5">Заголовок отчёта / Название книги:</label>
+          <input type="text" id="formTitle" required placeholder="напр. ЗАПИСЬ #07 // АНОМАЛЬНАЯ АКТИВНОСТЬ В ТРАНСФОРМАТОРНОЙ" class="w-full win-inset p-1 bg-white text-xs font-bold">
+        </div>
+
+        <!-- MULTI-PAGE BUILDER -->
+        <div class="border-2 border-slate-500 p-2 bg-[#dfe3d8]">
+          <div class="flex justify-between items-center mb-2 border-b border-slate-400 pb-1">
+            <span class="font-bold text-slate-900 flex items-center gap-1">
+              <svg class="ico"><use href="#ico-dossier"/></svg> Страницы досье / книги:
+            </span>
+            <button type="button" onclick="addPageToBuilder()" class="win-btn font-bold text-emerald-900">
+              Добавить страницу
+            </button>
+          </div>
+
+          <div id="pagesBuilderContainer" class="space-y-3">
+            <!-- Pages injected via JS -->
+          </div>
+        </div>
+
+        <!-- SOUND ATTACHMENT -->
+        <div class="border-2 border-slate-500 p-2 bg-[#dfe3d8]">
+          <div class="font-bold text-slate-900 mb-1 flex items-center gap-1 border-b border-slate-400 pb-1">
+            <svg class="ico"><use href="#ico-sound"/></svg> Звук к отчёту (необязательно)
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+            <div>
+              <label class="block text-[10px] font-bold text-slate-700 mb-0.5">Готовый звук станции:</label>
+              <select id="formSoundPreset" class="w-full win-inset p-1 bg-white text-xs">
+                <option value="">— без звука —</option>
+                <option value="siren">Сирена (VoTV)</option>
+                <option value="static">Шум рации</option>
+                <option value="geiger">Счётчик Гейгера</option>
+                <option value="drone">Гул обсерватории</option>
+                <option value="kerfus">Керфус</option>
+                <option value="alarm">Аварийный сигнал</option>
+                <option value="signal">Пойманный сигнал</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-[10px] font-bold text-slate-700 mb-0.5">…или свой файл / ссылка:</label>
+              <div class="flex gap-1">
+                <input type="file" id="formSoundFile" accept="audio/*" class="win-inset p-0.5 text-[9px] bg-white flex-1 min-w-0">
+                <input type="url" id="formSoundUrl" placeholder="https://…mp3" class="win-inset p-0.5 text-[10px] bg-white flex-1 min-w-0">
+              </div>
+            </div>
+          </div>
+          <div class="mt-1 grid grid-cols-1 sm:grid-cols-[1fr_auto] gap-1 items-center">
+            <input type="text" id="formSoundCaption" maxlength="80" placeholder="Подпись к звуку: «запись с антенны, 04:12»" class="win-inset p-1 bg-white text-[11px]">
+            <button type="button" onclick="previewFormSound()" class="win-btn text-[10px]">▶ Прослушать</button>
+          </div>
+          <div id="formSoundStatus" class="text-[10px] text-slate-600 mt-1 font-mono"></div>
+        </div>
+
+        <!-- Signature Pad -->
+        <div>
+          <label class="block font-bold text-slate-800 mb-0.5">Личная подпись автора (нарисуйте мышкой или пальцем):</label>
+          <div class="relative bg-white border border-slate-600">
+            <canvas id="signCanvas" width="340" height="60" class="w-full cursor-crosshair block"></canvas>
+            <button type="button" onclick="clearSignCanvas()" class="absolute bottom-1 right-1 text-[9px] win-btn">Стереть</button>
+          </div>
+        </div>
+
+        <div class="flex justify-end gap-2 pt-2 border-t border-slate-400">
+          <button type="button" onclick="closeNewModal()" class="win-btn">Отмена</button>
+          <button type="submit" id="btnSubmitReport" class="win-btn font-bold text-black win-btn-primary">Сохранить в архив</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: ACCOUNT / CABINET -->
+  <div id="profileModal" class="fixed inset-0 bg-black/75 z-50 hidden flex items-center justify-center p-2 sm:p-4 overflow-y-auto">
+    <div class="win-outset bg-[#c3c6bd] max-w-xl w-full p-1 text-xs max-h-[94vh] flex flex-col">
+
+      <div class="title-bar-active px-2 py-1 flex justify-between items-center font-bold text-xs select-none">
+        <div class="flex items-center gap-1.5">
+          <svg class="ico"><use href="#ico-lock"/></svg>
+          <span>ЛИЧНЫЙ КАБИНЕТ // АУТЕНТИФИКАЦИЯ СОТРУДНИКА</span>
+        </div>
+        <button onclick="closeProfileModal()" class="w-4 h-4 win-btn flex items-center justify-center text-[10px] font-bold text-black leading-none">✕</button>
+      </div>
+
+      <div class="p-3 space-y-3 bg-[#c3c6bd] overflow-y-auto">
+
+        <!-- User card -->
+        <div class="win-inset bg-white p-3 flex items-center gap-3">
+          <div id="profileAvatarBig" class="w-14 h-14 bg-slate-800 text-white flex items-center justify-center text-3xl border border-black select-none shrink-0">
+            👤
+          </div>
+          <div class="flex-1 min-w-0">
+            <div class="flex items-center gap-2 flex-wrap">
+              <h3 id="profileNameDisplay" class="font-bold text-sm text-black" data-no-i18n>Гость</h3>
+              <span id="profileAuthTypeBadge" class="text-[9px] bg-blue-700 text-white px-1.5 py-0.5 rounded font-mono">GUEST</span>
+              <span id="profileRankBadge" class="rank-badge rank-rookie">НОВИЧОК</span>
+            </div>
+            <div class="text-[11px] text-slate-600 mt-0.5" id="profileBioDisplay" data-no-i18n>Анонимный посетитель станции.</div>
+            <div class="text-[10px] text-slate-500 font-mono mt-1 flex flex-wrap gap-2">
+              <span>ОПУБЛИКОВАНО: <span id="profileDocsCount" class="font-bold text-black">0</span></span>
+              <span>РЕПУТАЦИЯ: <span id="profileRepPoints" class="font-bold text-emerald-800">0</span></span>
+              <span>★ <span id="profileAvgReceived">0.0</span> (<span id="profileVotesReceived">0</span>)</span>
+            </div>
+            <div class="rep-meter mt-1.5"><i id="profileRepBar" style="width:0%"></i></div>
+            <div id="profileRankHint" class="text-[9px] text-slate-500 font-mono mt-0.5"></div>
+          </div>
+        </div>
+
+        <div id="authMessage" class="hidden"></div>
+
+        <!-- AUTH forms -->
+        <div id="authFormsBlock" class="border border-slate-400 p-2.5 bg-[#e2e5dc]">
+          <div class="flex items-center justify-between gap-2 mb-2 border-b border-slate-300 pb-1">
+            <div class="font-bold text-slate-900">Вход / Регистрация сотрудника:</div>
+            <span id="authModeBadge" class="text-[9px] bg-amber-600 text-white px-1.5 py-0.5 font-mono">DEMO MODE // LOCAL</span>
+          </div>
+
+          <div class="grid grid-cols-2 gap-2 mb-2">
+            <button type="button" onclick="selectPlatformLogin('discord')" id="btnDiscordPick" class="win-btn font-bold flex items-center justify-center gap-1.5 py-1.5 bg-[#5865f2] text-white">
+              <span>💬</span> Через Discord
+            </button>
+            <button type="button" onclick="selectPlatformLogin('steam')" id="btnSteamPick" class="win-btn font-bold flex items-center justify-center gap-1.5 py-1.5 bg-[#171a21] text-white">
+              <span>🎮</span> Через Steam
+            </button>
+          </div>
+
+          <div class="space-y-2">
+            <div>
+              <label class="block font-bold text-slate-800 mb-0.5">E-mail или позывной:</label>
+              <input type="text" id="loginEmailInput" autocomplete="username" placeholder="researcher@alpha.station" class="w-full win-inset p-1 bg-white text-xs">
+            </div>
+            <div>
+              <label class="block font-bold text-slate-800 mb-0.5">Пароль:</label>
+              <input type="password" id="loginPasswordInput" autocomplete="current-password" placeholder="минимум 8 символов, буквы и цифры" class="w-full win-inset p-1 bg-white text-xs">
+            </div>
+            <div>
+              <label class="block font-bold text-slate-800 mb-0.5">Позывной (при регистрации):</label>
+              <input type="text" id="loginUsernameInput" maxlength="32" placeholder="минимум 4 символа, ник не должен повторяться" class="w-full win-inset p-1 bg-white text-xs">
+              <div id="nickHint" class="text-[10px] font-mono mt-0.5 text-slate-600">мин. 4 символа • только буквы/цифры/пробел • ники уникальны</div>
+            </div>
+            <div>
+              <label class="block font-bold text-slate-800 mb-0.5">Краткое описание / Должность:</label>
+              <input type="text" id="loginBioInput" maxlength="160" placeholder="напр. инженер по антеннам" class="w-full win-inset p-1 bg-white text-xs">
+            </div>
+          </div>
+
+          <div class="mt-3 flex flex-wrap justify-between items-center gap-2">
+            <div class="flex gap-1.5">
+              <button type="button" id="btnSignIn" onclick="authSignIn()" class="win-btn font-bold win-btn-primary">Войти</button>
+              <button type="button" id="btnSignUp" onclick="authSignUp()" class="win-btn font-bold">Регистрация</button>
+            </div>
+            <button type="button" onclick="loginAsGuest()" class="win-btn text-slate-700">Читать как гость</button>
+          </div>
+        </div>
+
+        <!-- ACCOUNT management -->
+        <div id="profileBlock" class="border border-slate-400 p-2.5 bg-[#e2e5dc] hidden">
+          <div class="font-bold text-slate-900 mb-2 border-b border-slate-300 pb-1">Профиль // позывной, аватар и должность:</div>
+          <div id="demoProfileNote" class="hidden text-[10px] text-amber-900 bg-amber-100 border border-amber-400 p-1 mb-2 font-mono">
+            DEMO MODE: аккаунт хранится в этом браузере (пароль — хэш). Supabase включит общую базу.
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-[124px_1fr] gap-2">
+            <div>
+              <label class="block font-bold text-slate-800 mb-0.5">Аватар:</label>
+              <div id="editAvatarPreview" class="w-full h-20 bg-slate-800 text-white flex items-center justify-center border border-black text-3xl mb-1 overflow-hidden select-none">🎮</div>
+              <label class="win-btn cursor-pointer text-[10px] block text-center">
+                Загрузить фото
+                <input type="file" id="editAvatarFile" accept="image/*" class="hidden" onchange="handleCabinetAvatarFile(event)">
+              </label>
+              <select id="editAvatarInput" onchange="setCabinetAvatarEmoji(this.value)" class="w-full win-inset p-1 bg-white text-lg text-center leading-none mt-1">
+                <option value="🎮">🎮</option><option value="🐗">🐗</option><option value="🤖">🤖</option>
+                <option value="🛰">🛰</option><option value="👁">👁</option><option value="📡">📡</option>
+                <option value="🔭">🔭</option><option value="💀">💀</option><option value="🕳">🕳</option>
+                <option value="🧪">🧪</option><option value="🗿">🗿</option><option value="👤">👤</option>
+              </select>
+              <button type="button" onclick="clearCabinetAvatar()" class="win-btn w-full text-[10px] mt-1">Убрать фото</button>
+            </div>
+            <div class="space-y-2">
+              <div>
+                <label class="block font-bold text-slate-800 mb-0.5">Позывной (ник):</label>
+                <input type="text" id="editUsernameInput" maxlength="32" placeholder="мин. 4 символа, уникальный" class="w-full win-inset p-1 bg-white text-xs">
+              </div>
+              <div>
+                <label class="block font-bold text-slate-800 mb-0.5">Статус / девиз:</label>
+                <input type="text" id="editMottoInput" maxlength="80" placeholder="напр. «скепсис — это диагноз»" class="w-full win-inset p-1 bg-white text-xs">
+              </div>
+            </div>
+          </div>
+          <div class="mt-2">
+            <label class="block font-bold text-slate-800 mb-0.5">Описание / должность:</label>
+            <input type="text" id="editBioInput" maxlength="160" class="w-full win-inset p-1 bg-white text-xs">
+          </div>
+          <div class="mt-2">
+            <label class="block font-bold text-slate-800 mb-0.5">Новый пароль (если надо сменить):</label>
+            <input type="password" id="editPasswordInput" autocomplete="new-password" placeholder="оставьте пустым, если менять не нужно" class="w-full win-inset p-1 bg-white text-xs">
+          </div>
+          <div class="mt-3 flex justify-between items-center gap-2 flex-wrap">
+            <div class="flex gap-1 flex-wrap">
+              <button type="button" onclick="saveUserProfile()" class="win-btn font-bold win-btn-primary">Сохранить</button>
+              <a href="profile.html" class="win-btn font-bold text-black no-underline" title="Открыть личное дело">
+                Открыть личное дело
+              </a>
+            </div>
+            <button type="button" id="btnLogout" onclick="logoutUser()" class="win-btn text-red-800 font-bold">Выйти</button>
+          </div>
+        </div>
+
+        <!-- 2FA -->
+        <div class="border border-slate-400 p-2.5 bg-[#e2e5dc]">
+          <div class="font-bold text-slate-900 mb-1 border-b border-slate-300 pb-1 flex items-center justify-between gap-2">
+            <span>Второй фактор (2FA / TOTP)</span>
+            <span id="tfaStateBadge" class="text-[9px] bg-slate-400 text-white px-1.5 py-0.5 font-mono">ВЫКЛ</span>
+          </div>
+          <div id="tfaBody" class="space-y-2">
+            <div class="text-[11px] text-slate-700">
+              Вход по паролю + 6-значный код из Google Authenticator / Aegis / 1Password.
+              Работает и без Supabase (локальный аккаунт).
+            </div>
+            <button type="button" id="btnTfaStart" onclick="startTotpSetup()" class="win-btn font-bold text-emerald-900">Включить 2FA</button>
+            <div id="tfaSetupBox" class="hidden space-y-2 border-t border-slate-300 pt-2">
+              <div class="text-[10px] text-slate-600">1) Добавьте секрет в приложение:</div>
+              <div class="flex gap-1 items-center">
+                <input type="text" id="tfaSecretInput" readonly class="flex-1 win-inset p-1 bg-slate-100 text-[11px] font-mono">
+                <button type="button" onclick="copyTotpSecret()" class="win-btn text-[10px]">Копировать</button>
+              </div>
+              <div id="tfaOtpLink" class="text-[9px] break-all text-blue-800 font-mono"></div>
+              <div class="text-[10px] text-slate-600">2) Введите 6 цифр из приложения:</div>
+              <div class="flex gap-1">
+                <input type="text" id="tfaCodeInput" inputmode="numeric" maxlength="6" placeholder="000000" class="win-inset p-1 bg-white text-sm font-mono tracking-[.3em] w-28 text-center">
+                <button type="button" onclick="confirmTotpSetup()" class="win-btn font-bold">Подтвердить</button>
+                <button type="button" onclick="cancelTotpSetup()" class="win-btn">Отмена</button>
+              </div>
+            </div>
+            <div id="tfaEnabledBox" class="hidden flex items-center gap-2">
+              <span class="text-[11px] text-emerald-900 font-bold">2FA активен</span>
+              <button type="button" onclick="disableTotp()" class="win-btn text-red-800 text-[10px]">Отключить</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- BACKGROUNDS -->
+        <div class="border border-slate-400 p-2.5 bg-[#e2e5dc]">
+          <div class="font-bold text-slate-900 mb-1 border-b border-slate-300 pb-1 flex items-center justify-between gap-2">
+            <span>Фоны профиля</span>
+            <span id="accountBgRarity" class="rank-badge rank-rookie">—</span>
+          </div>
+          <div id="accountBgPreview" class="h-16 border border-slate-600 mb-1" style="background:linear-gradient(135deg,#05060a,#1a2233)"></div>
+          <div id="accountBgLabel" class="text-[10px] text-slate-600 font-mono mb-1">Войдите, чтобы получить фоны.</div>
+          <div class="flex flex-wrap gap-1">
+            <button type="button" onclick="Cosmetics.openLibrary()" class="win-btn font-bold">Библиотека фонов</button>
+            <button type="button" onclick="Cosmetics.openEvents()" class="win-btn">Ивенты</button>
+          </div>
+        </div>
+
+        <!-- My documents -->
+        <div class="win-inset bg-white p-2 max-h-36 overflow-y-auto">
+          <div class="font-bold text-[11px] text-slate-700 mb-1 border-b border-slate-200 pb-0.5">
+            Ваши опубликованные документы и книги:
+          </div>
+          <ul id="userDocsListDisplay" class="space-y-1 text-xs">
+            <!-- Injected via JS -->
+          </ul>
+        </div>
+
+        <!-- My comments -->
+        <div class="win-inset bg-white p-2 max-h-32 overflow-y-auto">
+          <div class="font-bold text-[11px] text-slate-700 mb-1 border-b border-slate-200 pb-0.5">
+            Ваши комментарии к отчётам коллег:
+          </div>
+          <ul id="userCommentsListDisplay" class="space-y-1 text-xs">
+            <!-- Injected via JS -->
+          </ul>
+        </div>
+
+        <div class="flex justify-between items-center pt-1 gap-2">
+          <div class="text-[9px] text-slate-500 font-mono">СЕССИЯ: ЛОКАЛЬНАЯ, ЕСЛИ SUPABASE НЕ ПОДКЛЮЧЁН</div>
+          <button type="button" onclick="closeProfileModal()" class="win-btn">Закрыть</button>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: PROPOSE NEW GAME -->
+  <div id="gameProposalModal" class="fixed inset-0 bg-black/75 z-50 hidden flex items-center justify-center p-2 sm:p-4">
+    <div class="win-outset bg-[#c3c6bd] max-w-md w-full p-1 text-xs">
+      <div class="title-bar-active px-2 py-1 flex justify-between items-center font-bold text-xs select-none">
+        <span>ЗАПРОС НА ДОБАВЛЕНИЕ НОВОЙ ВСЕЛЕННОЙ / ИГРЫ</span>
+        <button onclick="closeGameProposalModal()" class="w-4 h-4 win-btn flex items-center justify-center text-[10px] font-bold text-black leading-none">✕</button>
+      </div>
+      <form onsubmit="handleGameProposalSubmit(event)" class="p-3 space-y-2 bg-[#c3c6bd]">
+        <div>
+          <label class="block font-bold text-slate-800 mb-0.5">Иконка игры (попадёт в папки архива):</label>
+          <div class="flex items-center gap-2">
+            <select id="propGameEmoji" onchange="setProposalIconPreview(this.value)" class="win-inset p-1 bg-white text-lg leading-none w-16 text-center">
+              <option value="🎮" selected>🎮</option>
+              <option value="🐗">🐗</option>
+              <option value="🛰">🛰</option>
+              <option value="⚛">⚛</option>
+              <option value="☣">☣</option>
+              <option value="🌫">🌫</option>
+              <option value="🧩">🧩</option>
+              <option value="👁">👁</option>
+              <option value="🕳">🕳</option>
+              <option value="🚪">🚪</option>
+              <option value="🧪">🧪</option>
+              <option value="🌑">🌑</option>
+              <option value="🏭">🏭</option>
+              <option value="🗿">🗿</option>
+              <option value="🔦">🔦</option>
+              <option value="📼">📼</option>
+              <option value="🧬">🧬</option>
+              <option value="🛸">🛸</option>
+              <option value="🪐">🪐</option>
+              <option value="⚰">⚰</option>
+              <option value="🩸">🩸</option>
+            </select>
+            <span class="text-[10px] text-slate-600 leading-tight">Эмодзи слева или своя картинка:</span>
+          </div>
+          <div class="flex flex-wrap items-center gap-2 mt-1">
+            <label class="win-btn cursor-pointer text-[10px] flex items-center gap-1">
+              Загрузить картинку
+              <input type="file" id="propGameIconFile" accept="image/*" class="hidden" onchange="handleGameIconFile(event)">
+            </label>
+            <select id="propGameSticker" onchange="if(this.value){document.getElementById('propGameIconUrl').value=this.value;setProposalIconPreview(this.value);}" class="win-inset p-0.5 bg-white text-[10px]" title="Готовые анимированные стикеры">
+              <option value="">— готовые стикеры —</option>
+              <option value="assets/img/games/ariral-1.webm">Арирал · стикер (webm)</option>
+              <option value="assets/img/games/ariral-2.webp">Арирал · гифка (webp)</option>
+              <option value="assets/img/games/ariral-3.mp4">Арирал · гифка (mp4)</option>
+            </select>
+            <input type="url" id="propGameIconUrl" oninput="setProposalIconPreview(this.value)" placeholder="или ссылка https://…png" class="win-inset p-0.5 text-[10px] bg-white flex-1 min-w-[140px]">
+            <span id="propGameIconPreview" class="w-8 h-8 bg-slate-800 text-white flex items-center justify-center border border-black text-lg shrink-0">🎮</span>
+            <button type="button" onclick="clearProposalIcon()" class="win-btn text-[10px] px-1.5" title="Убрать картинку">✕</button>
+          </div>
+          <div class="text-[10px] text-slate-600 mt-0.5">png / jpg / webp до 2 МБ или ссылка. Админ может заменить при одобрении.</div>
+        </div>
+        <div>
+          <label class="block font-bold text-slate-800 mb-0.5">Название игры / Вселенной:</label>
+          <input type="text" id="propGameTitle" required placeholder="напр. Signalis, SCP, Dead Space, Subnautica" class="w-full win-inset p-1 bg-white text-xs">
+        </div>
+        <div>
+          <label class="block font-bold text-slate-800 mb-0.5">Название сектора / Базы:</label>
+          <input type="text" id="propSectorTitle" required placeholder="напр. Объект 23, Станция «Ишимура»" class="w-full win-inset p-1 bg-white text-xs">
+        </div>
+        <div>
+          <label class="block font-bold text-slate-800 mb-0.5">Зачем добавлять (обоснование):</label>
+          <textarea id="propGameReason" required rows="2" placeholder="Краткое описание аномалий..." class="w-full win-inset p-1 bg-white text-xs"></textarea>
+        </div>
+        <div class="flex justify-end gap-2 pt-2 border-t border-slate-400">
+          <button type="button" onclick="closeGameProposalModal()" class="win-btn">Отмена</button>
+          <button type="submit" class="win-btn font-bold win-btn-primary">Отправить заявку</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: ARTICLES -->
+  <div id="articlesModal" class="fixed inset-0 bg-black/75 z-50 hidden flex items-center justify-center p-2 sm:p-4 overflow-y-auto">
+    <div class="win-outset bg-[#c3c6bd] max-w-2xl w-full p-1 text-xs">
+      <div class="title-bar-active px-2 py-1 flex justify-between items-center font-bold text-xs select-none">
+        <div class="flex items-center gap-1.5"><svg class="ico"><use href="#ico-article"/></svg><span>АРХИВНЫЕ СТАТЬИ // АНАЛИТИКА И РЕГЛАМЕНТЫ</span></div>
+        <button onclick="closeArticlesModal()" class="w-4 h-4 win-btn flex items-center justify-center text-[10px] font-bold text-black leading-none">✕</button>
+      </div>
+      <div class="p-3 bg-[#c3c6bd] space-y-2">
+        <div class="flex justify-between items-center gap-2">
+          <div class="text-[11px] text-slate-700">Разборы инцидентов, методички и полевые заметки.</div>
+          <button type="button" onclick="openArticleEditor()" class="win-btn font-bold">Написать статью</button>
+        </div>
+        <div class="paper-sheet p-3 max-h-[60vh] overflow-y-auto">
+          <ul id="articlesList" class="space-y-2 text-xs">
+            <li class="text-slate-500 italic">Загрузка...</li>
+          </ul>
+        </div>
+        <div class="flex justify-end">
+          <button type="button" onclick="closeArticlesModal()" class="win-btn">Закрыть</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: ARTICLE EDITOR -->
+  <div id="articleEditor" class="fixed inset-0 bg-black/80 z-[60] hidden flex items-center justify-center p-2 sm:p-4 overflow-y-auto">
+    <div class="win-outset bg-[#c3c6bd] max-w-2xl w-full p-1 text-xs">
+      <div class="title-bar-active px-2 py-1 flex justify-between items-center font-bold text-xs select-none">
+        <span>НОВАЯ СТАТЬЯ // ПУБЛИКАЦИЯ В АРХИВ</span>
+        <button onclick="closeArticleEditor()" class="w-4 h-4 win-btn flex items-center justify-center text-[10px] font-bold text-black leading-none">✕</button>
+      </div>
+      <div class="p-3 bg-[#c3c6bd] space-y-2">
+        <div>
+          <label class="block font-bold text-slate-800 mb-0.5">Заголовок:</label>
+          <input type="text" id="articleTitleInput" maxlength="140" placeholder="напр. ПОЧЕМУ ВЫШКА УБИВАЕТ" class="w-full win-inset p-1 bg-white text-xs font-bold">
+        </div>
+        <div>
+          <label class="block font-bold text-slate-800 mb-0.5">Краткое описание (для списка):</label>
+          <input type="text" id="articleExcerptInput" maxlength="240" placeholder="1–2 предложения" class="w-full win-inset p-1 bg-white text-xs">
+        </div>
+        <div>
+          <label class="block font-bold text-slate-800 mb-0.5">Текст (Markdown: ## заголовок, **жирный**, списки):</label>
+          <textarea id="articleBodyInput" rows="14" placeholder="## Раздел&#10;&#10;Текст..." class="w-full win-inset p-1 bg-white text-xs font-mono"></textarea>
+        </div>
+        <div class="flex justify-end gap-2 pt-2 border-t border-slate-400">
+          <button type="button" onclick="closeArticleEditor()" class="win-btn">Отмена</button>
+          <button type="button" onclick="saveArticle()" class="win-btn font-bold win-btn-primary">Опубликовать</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- APPLICATION LOGIC -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="assets/js/config.js"></script>
+  <script src="assets/js/i18n-dict.js"></script>
+  <script src="assets/js/i18n.js"></script>
+  <script src="assets/js/audio.js"></script>
+  <script src="assets/js/settings.js"></script>
+  <script src="assets/js/seed.js"></script>
+  <script src="assets/js/store.js"></script>
+  <script src="assets/js/accounts.js"></script>
+  <script src="assets/js/emotes.js"></script>
+  <script src="assets/js/social.js"></script>
+  <script src="assets/js/cosmetics.js"></script>
+  <script src="assets/js/presence.js"></script>
+  <script src="assets/js/easter-egg.js"></script>
+  <script src="assets/js/app.js"></script>
+  <script src="assets/js/intro.js"></script>
+<script src="../../js/hub-back.js" defer></script>
+</body>
+</html>

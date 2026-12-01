@@ -1,0 +1,68 @@
+/* НАБЛЮДЕНИЕ — прямые камеры игроков */
+.view-watch .watch-grid{
+  display:grid; grid-template-columns:1fr 320px; gap:18px; align-items:start;
+}
+.view-watch .watch-main{ display:flex; flex-direction:column; gap:10px; min-width:0; }
+
+.view-watch .watch-screen{
+  position:relative; aspect-ratio:16/9; max-height:54vh; background:#050706;
+  border:1px solid var(--s-line-2); border-radius:10px; overflow:hidden;
+}
+.view-watch .watch-screen{ display:flex; }
+.view-watch .watch-screen img{
+  width:100%; height:100%; object-fit:contain; display:block; background:#050706;
+}
+.view-watch .watch-placeholder{
+  position:absolute; inset:0; display:flex; align-items:center; justify-content:center;
+  color:#4c5a55; font:600 13px/1 var(--s-mono); letter-spacing:.18em;
+}
+.view-watch .watch-osd{
+  position:absolute; left:10px; right:10px; bottom:8px; display:flex; justify-content:space-between;
+  font:600 11px/1 var(--s-mono); color:#c9a227; text-shadow:0 1px 2px #000; pointer-events:none;
+}
+.view-watch .watch-row{ display:flex; gap:8px; align-items:center; }
+.view-watch .watch-audio select{ flex:1; min-width:0; }
+.view-watch .watch-vol{ width:110px; accent-color:var(--s-acc); }
+.view-watch .watch-row .field{ flex:1; min-width:0; }
+
+.view-watch .watch-side{
+  display:flex; flex-direction:column; gap:8px;
+  background:var(--s-surface); border:1px solid var(--s-line); border-radius:10px; padding:12px;
+}
+.view-watch .side-title{
+  margin:2px 0 0; font:600 10px/1 var(--s-mono); letter-spacing:.16em; color:var(--s-mut);
+}
+.view-watch .watch-players,
+.view-watch .watch-cams{ display:flex; flex-direction:column; gap:6px; min-height:40px; max-height:180px; overflow:auto; }
+.view-watch .cam-row.dead{ opacity:.45; }
+.view-watch .cam-row .st{ font:600 10px/1 var(--s-mono); letter-spacing:.08em; }
+.view-watch .watch-player{
+  display:flex; align-items:center; justify-content:space-between; gap:8px;
+  padding:8px 10px; border:1px solid var(--s-line); border-radius:8px;
+  background:var(--s-surface-2); color:var(--s-text); cursor:pointer; text-align:left;
+  font:500 13px/1.2 var(--s-ui); width:100%;
+}
+.view-watch .watch-player:hover{ border-color:var(--s-line-2); }
+.view-watch .watch-player.active{ border-color:var(--s-acc); box-shadow:inset 3px 0 0 var(--s-acc); }
+.view-watch .watch-player small{ color:var(--s-mut); font:500 11px/1 var(--s-mono); }
+.view-watch .watch-log{
+  height:170px; overflow:auto; padding:8px; border:1px solid var(--s-line); border-radius:8px;
+  background:#0c1013; font:500 11px/1.5 var(--s-mono); color:#9fb3ab;
+}
+.view-watch .watch-log p{ margin:0 0 4px; }
+.view-watch .watch-log b{ color:var(--s-acc); font-weight:600; }
+.view-watch .watch-actions{ display:flex; gap:8px; }
+.view-watch .watch-actions .btn{ flex:1; }
+.view-watch .watch-empty{ margin:0; color:var(--s-mut); font:500 12px/1.4 var(--s-ui); }
+
+.view-watch .rep-photo{
+  margin:10px 0; display:flex; align-items:center; gap:10px;
+  color:var(--s-mut); font:500 12px/1.3 var(--s-ui);
+}
+.view-watch .rep-photo img{ width:180px; border-radius:6px; border:1px solid var(--s-line-2); display:none; }
+.view-watch .rep-photo img.on{ display:block; }
+.view-watch .modal-box textarea.field{ resize:vertical; font:500 13px/1.5 var(--s-ui); }
+
+@media (max-width:900px){
+  .view-watch .watch-grid{ grid-template-columns:1fr; }
+}

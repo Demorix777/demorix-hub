@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>THE SKEPTIC REPORT // Admin Console</title>
+  <meta name="robots" content="noindex, nofollow">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=VT323&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/app.css">
+</head>
+<body class="p-1 sm:p-2.5 min-h-screen flex flex-col">
+
+  <div class="win-outset bg-[#c0c0c0] max-w-6xl mx-auto w-full mb-2 flex-1 flex flex-col">
+    <!-- TITLE BAR -->
+    <div class="title-bar-active px-2 py-1 flex justify-between items-center font-bold text-xs select-none">
+      <div class="flex items-center gap-1.5">
+        <span>🛡</span>
+        <span>ADMIN CONSOLE // МОДЕРАЦИЯ АРХИВА</span>
+      </div>
+      <div class="flex gap-1">
+        <a href="index.html" class="win-btn text-black no-underline px-2 py-0 text-[10px] leading-4">◀ В архив</a>
+        <button onclick="window.print()" class="win-btn text-black px-2 py-0 text-[10px] leading-4">🖨</button>
+      </div>
+    </div>
+
+    <!-- GATE: вход / права / демо -->
+    <div id="adminGate" class="p-6 text-center hidden">
+      <div class="paper-sheet inline-block px-6 py-5 max-w-md text-left">
+        <div class="text-lg font-bold uppercase mb-2" id="gateTitle">ДОСТУП ЗАКРЫТ</div>
+        <div class="text-xs text-slate-700 font-console mb-4" id="gateText"></div>
+        <div class="flex gap-2 flex-wrap" id="gateActions"></div>
+      </div>
+    </div>
+
+    <!-- ADMIN APP -->
+    <div id="adminApp" class="hidden flex-1 flex flex-col">
+      <!-- toolbar -->
+      <div class="px-2 py-1.5 border-b border-[#808080] bg-[#c0c0c0] flex flex-wrap items-center gap-2 text-[11px]">
+        <span class="win-inset bg-white px-2 py-0.5 font-mono">
+          ОПЕРАТОР: <b id="adminUserName">—</b>
+        </span>
+        <span id="adminModeBadge" class="text-[9px] bg-amber-600 text-white px-1.5 py-0.5 font-mono">DEMO</span>
+        <button onclick="refreshAdmin()" class="win-btn ml-auto">⟳ Обновить</button>
+        <a href="index.html" class="win-btn text-black no-underline px-2 py-1">К архиву</a>
+      </div>
+
+      <!-- demo notice -->
+      <div id="adminDemoNote" class="hidden px-2 py-1 bg-[#ffffe1] border-b border-[#b8af94] text-[10px] font-mono text-black">
+        DEMO-ПРЕДПРОСМОТР: данные условные, кнопки меняют только локальную копию в этом браузере. Подключите Supabase — панель начнёт работать с реальной базой.
+      </div>
+
+      <!-- stats -->
+      <div class="p-2 grid grid-cols-2 sm:grid-cols-4 gap-2 border-b border-[#808080] bg-[#c0c0c0]">
+        <div class="win-inset bg-white p-2">
+          <div class="text-[9px] text-slate-500 font-mono">НА МОДЕРАЦИИ</div>
+          <div class="text-xl font-bold text-amber-700 font-retro" id="statPending">0</div>
+        </div>
+        <div class="win-inset bg-white p-2">
+          <div class="text-[9px] text-slate-500 font-mono">ОПУБЛИКОВАНО</div>
+          <div class="text-xl font-bold text-emerald-800 font-retro" id="statPublished">0</div>
+        </div>
+        <div class="win-inset bg-white p-2">
+          <div class="text-[9px] text-slate-500 font-mono">ЗАЯВКИ НА ИГРЫ</div>
+          <div class="text-xl font-bold text-blue-800 font-retro" id="statProposals">0</div>
+        </div>
+        <div class="win-inset bg-white p-2">
+          <div class="text-[9px] text-slate-500 font-mono">СОТРУДНИКИ</div>
+          <div class="text-xl font-bold text-slate-800 font-retro" id="statUsers">0</div>
+        </div>
+      </div>
+
+      <!-- tabs -->
+      <div class="px-2 py-1.5 flex flex-wrap gap-1 border-b border-[#808080] bg-[#c0c0c0]">
+        <button data-tab="pending" class="win-btn admin-tab font-bold">⏳ Модерация</button>
+        <button data-tab="published" class="win-btn admin-tab">✅ Опубликованные</button>
+        <button data-tab="rejected" class="win-btn admin-tab">✖ Отклонённые</button>
+        <button data-tab="proposals" class="win-btn admin-tab">📨 Заявки на игры</button>
+        <button data-tab="articles" class="win-btn admin-tab">📝 Статьи</button>
+        <button data-tab="games" class="win-btn admin-tab">🎮 Игры и иконки</button>
+        <button data-tab="cosmetics" class="win-btn admin-tab">🎨 Фоны и ивенты</button>
+        <button data-tab="users" class="win-btn admin-tab">👥 Пользователи</button>
+      </div>
+
+      <!-- what this tab is for -->
+      <div id="adminTabHint" class="px-2 py-1 bg-[#e8e4d8] border-b border-[#b8b09a] text-[10px] font-mono text-slate-700"></div>
+
+      <!-- list -->
+      <div class="p-2 flex-1 bg-[#c0c0c0]">
+        <div id="adminToast" class="hidden mb-2 text-[11px] font-bold px-2 py-1 border"></div>
+        <div class="paper-sheet p-2.5 max-h-[62vh] overflow-auto">
+          <div id="adminList" class="text-xs text-black"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="max-w-6xl mx-auto w-full text-[10px] font-mono text-slate-400 px-2 flex justify-between">
+    <span>THE SKEPTIC REPORT v2.0 // ADMIN CONSOLE</span>
+    <span>RLS: одобрение и роли доступны только роли admin</span>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="assets/js/config.js"></script>
+  <script src="assets/js/i18n-dict.js"></script>
+  <script src="assets/js/i18n.js"></script>
+  <script src="assets/js/audio.js"></script>
+  <script src="assets/js/seed.js"></script>
+  <script src="assets/js/store.js"></script>
+  <script src="assets/js/accounts.js"></script>
+  <script src="assets/js/cosmetics.js"></script>
+  <script src="assets/js/settings.js"></script>
+  <script src="assets/js/admin.js"></script>
+<script src="../../js/hub-back.js" defer></script>
+</body>
+</html>

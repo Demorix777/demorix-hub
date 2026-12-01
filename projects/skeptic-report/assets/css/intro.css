@@ -1,0 +1,725 @@
+/* ============================================================
+   INTRO — тёмная комната, настоящий старый ПК с фото, деревянный стол.
+   Сцена собрана из фото-вырезки ПК + CSS-комнаты (стол, плакат, лампа,
+   пыль), поверх монитора лежит живой слой с BIOS и сайтом.
+   ============================================================ */
+
+body.intro-lock { overflow: hidden; }
+
+.tsr-intro {
+  position: fixed;
+  inset: 0;
+  z-index: 9500;
+  background: #000;
+  overflow: hidden;
+  font-family: 'Courier Prime', monospace;
+  color: #c9ffd1;
+  transition: opacity .55s ease;
+}
+.tsr-intro.phase-out { opacity: 0; }
+
+/* ------------------------------------------------------------- комната */
+.intro-camera {
+  position: absolute;
+  inset: 0;
+  transform-origin: 50% 58%;
+}
+.phase-room .intro-camera { animation: camera-push 9s ease-out forwards; }
+@keyframes camera-push {
+  from { transform: scale(1); }
+  to { transform: scale(1.05); }
+}
+
+.intro-room {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 62% 12%, rgba(96, 122, 96, .10), transparent 55%),
+    linear-gradient(180deg, #080a08 0%, #0d110c 42%, #080b08 100%);
+  overflow: hidden;
+}
+
+.room-wall {
+  position: absolute;
+  inset: 0 0 30% 0;
+  background:
+    repeating-linear-gradient(90deg, rgba(255,255,255,.012) 0 1px, transparent 1px 46px),
+    repeating-linear-gradient(0deg, rgba(0,0,0,.12) 0 1px, transparent 1px 120px),
+    linear-gradient(180deg, #11150f 0%, #181d15 55%, #101410 100%);
+}
+.room-wall::before {
+  content: '';
+  position: absolute; left: 0; top: 6%; width: 46%; height: 74%;
+  background: radial-gradient(ellipse at 10% 42%, rgba(255, 178, 86, .10), transparent 62%);
+  pointer-events: none;
+}
+.room-wall::after {
+  content: '';
+  position: absolute; inset: 0;
+  background: radial-gradient(ellipse at 50% 118%, rgba(0,0,0,.75), transparent 62%);
+}
+
+.room-floor {
+  position: absolute;
+  left: 0; right: 0; bottom: 0; height: 30%;
+  background:
+    repeating-linear-gradient(90deg, rgba(0,0,0,.45) 0 1px, transparent 1px 84px),
+    linear-gradient(180deg, #0a0d09, #12170e 45%, #060805);
+  box-shadow: inset 0 18px 36px rgba(0,0,0,.9);
+}
+
+.room-glow {
+  position: absolute;
+  left: 22%; bottom: 26%;
+  width: 58%; height: 46%;
+  background: radial-gradient(ellipse at 50% 60%, rgba(255, 176, 74, .12), transparent 66%);
+  filter: blur(8px);
+  pointer-events: none;
+  transition: opacity 1.2s ease, background 1.2s ease;
+}
+.phase-boot .room-glow {
+  background: radial-gradient(ellipse at 50% 58%, rgba(150, 255, 180, .20), transparent 68%);
+}
+
+/* ------------------------------------------------------------- плакат */
+.room-poster {
+  position: absolute;
+  left: 7%; top: 10%;
+  width: clamp(96px, 13vw, 186px);
+  aspect-ratio: 473 / 709;
+  transform: rotate(-1.8deg);
+  box-shadow: 0 14px 34px rgba(0,0,0,.8), 0 0 0 1px rgba(255,255,255,.05);
+  opacity: .88;
+  filter: brightness(.46) contrast(1.1) sepia(.16) saturate(.8);
+}
+.room-poster::after {
+  content: '';
+  position: absolute; inset: 0;
+  background: linear-gradient(180deg, rgba(0,0,0,.25), rgba(0,0,0,.45));
+  pointer-events: none;
+}
+.room-poster img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.poster-tape {
+  position: absolute;
+  width: 30%; height: 5.5%;
+  background: rgba(216, 210, 184, .28);
+  box-shadow: 0 1px 3px rgba(0,0,0,.5);
+}
+.poster-tape.t1 { left: -9%; top: 4%; transform: rotate(-26deg); }
+.poster-tape.t2 { right: -9%; bottom: 6%; transform: rotate(20deg); }
+
+/* ------------------------------------------------------------- лампа */
+.room-lamp {
+  position: absolute;
+  left: 2%; bottom: 34%;
+  width: 11vmin; height: 28vmin;
+  min-width: 64px;
+  pointer-events: none;
+}
+.lamp-head {
+  position: absolute; left: 0; top: 0;
+  width: 100%; height: 20%;
+  background: linear-gradient(180deg, #2a3024, #12160f);
+  border-radius: 50% 50% 18% 18%;
+  box-shadow: inset 0 -6px 12px rgba(0,0,0,.85), 0 0 0 1px rgba(255,255,255,.04);
+}
+.lamp-arm {
+  position: absolute; left: 47%; top: 17%;
+  width: 5%; height: 76%;
+  background: linear-gradient(90deg, #171b12, #2c3325, #13170f);
+  transform: rotate(9deg);
+  transform-origin: top center;
+}
+.lamp-cone {
+  position: absolute; left: -60%; top: 16%;
+  width: 240%; height: 92%;
+  background: conic-gradient(from 200deg at 50% 0%, transparent 0deg, rgba(255, 190, 100, .14) 24deg, transparent 48deg);
+  filter: blur(8px);
+  pointer-events: none;
+  opacity: .7;
+}
+
+/* ------------------------------------------------------------- стол */
+.room-desk {
+  position: absolute;
+  left: -6%; right: -6%; top: 70%; bottom: 0;
+  pointer-events: none;
+  perspective: 620px;
+}
+.desk-top {
+  position: absolute; inset: 0 0 20% 0;
+  transform: rotateX(7deg);
+  transform-origin: top center;
+  background:
+    linear-gradient(180deg, rgba(0,0,0,.62) 0%, rgba(0,0,0,.22) 10%, transparent 26%),
+    repeating-linear-gradient(91.5deg, rgba(0,0,0,.20) 0 1px, transparent 1px 5px),
+    repeating-linear-gradient(88.5deg, rgba(255, 214, 160, .045) 0 1px, transparent 1px 13px),
+    repeating-linear-gradient(90deg, rgba(0,0,0,.12) 0 3px, transparent 3px 90px),
+    radial-gradient(ellipse at 50% 0%, rgba(255, 196, 120, .20), transparent 54%),
+    linear-gradient(180deg, #3f2a15 0%, #5a3c1f 20%, #4a3018 62%, #2a1a0d 100%);
+  box-shadow:
+    inset 0 2px 0 rgba(255, 214, 160, .28),
+    inset 0 -30px 50px rgba(0,0,0,.6);
+}
+.desk-top::before {
+  content: '';
+  position: absolute; left: 0; right: 0; top: 0; height: 3px;
+  background: linear-gradient(90deg, rgba(255,214,160,.06), rgba(255,214,160,.32), rgba(255,214,160,.06));
+}
+.desk-top::after {
+  content: '';
+  position: absolute; inset: 0;
+  background:
+    radial-gradient(ellipse at 18% 42%, rgba(0,0,0,.4) 0 1.5px, transparent 2.5px),
+    radial-gradient(ellipse at 72% 66%, rgba(0,0,0,.35) 0 1.5px, transparent 2.5px),
+    linear-gradient(94deg, transparent 0 46%, rgba(255,220,170,.10) 47%, transparent 49%),
+    radial-gradient(ellipse at 52% 24%, rgba(255,255,255,.04) 0 1px, transparent 2px);
+  background-size: 180px 120px, 240px 160px, 100% 100%, 200px 140px;
+  opacity: .65;
+}
+.desk-front {
+  position: absolute; left: 0; right: 0; bottom: 0; height: 20%;
+  border-top: 1px solid rgba(255, 208, 150, .22);
+  background: linear-gradient(180deg, #3b2916 0%, #241807 62%, #120c06 100%);
+  box-shadow: inset 0 3px 0 rgba(255, 200, 140, .08);
+}
+.desk-grooves {
+  position: absolute; left: 0; right: 0; top: 0; height: 20%;
+  background:
+    linear-gradient(180deg, rgba(0,0,0,.5), transparent 60%),
+    repeating-linear-gradient(90deg, rgba(0,0,0,.22) 0 2px, transparent 2px 64px);
+  opacity: .55;
+}
+
+/* мелочи на столе — чтобы он читался как настоящий */
+.desk-props { position: absolute; inset: 0; pointer-events: none; }
+.prop-mug {
+  position: absolute; left: 11%; top: 26%;
+  width: 3.4vmin; height: 4.2vmin;
+  min-width: 22px; min-height: 27px;
+  background: linear-gradient(160deg, #cfc7ae, #8d8571 70%, #615a4b);
+  border-radius: 12% 12% 22% 22%;
+  box-shadow: inset -2px 0 4px rgba(0,0,0,.45), 0 10px 16px rgba(0,0,0,.7), 0 2px 3px rgba(0,0,0,.8);
+  transform: rotate(-4deg);
+}
+.prop-mug::after {
+  content: '';
+  position: absolute; right: -34%; top: 22%;
+  width: 40%; height: 42%;
+  border: 3px solid #9a9280;
+  border-left-color: transparent;
+  border-radius: 50%;
+  transform: rotate(8deg);
+}
+.prop-papers {
+  position: absolute; right: 13%; top: 30%;
+  width: 7vmin; height: 4.4vmin;
+  min-width: 46px; min-height: 30px;
+  background:
+    linear-gradient(176deg, #b9b5a4, #8e8a7b 60%, #6e6a5d);
+  box-shadow: 0 12px 18px rgba(0,0,0,.65), inset 0 0 0 1px rgba(0,0,0,.25);
+  transform: rotate(6deg) skewX(-6deg);
+}
+.prop-papers::before {
+  content: '';
+  position: absolute; left: 6%; top: -24%;
+  width: 88%; height: 60%;
+  background: linear-gradient(176deg, #c9c5b4, #9b9788);
+  transform: rotate(-9deg);
+  box-shadow: 0 2px 5px rgba(0,0,0,.4);
+}
+.prop-pen {
+  position: absolute; right: 32%; top: 44%;
+  width: 6.5vmin; height: 3px;
+  min-width: 40px;
+  background: linear-gradient(90deg, #2a2d33, #59616b 60%, #23262b);
+  border-radius: 2px;
+  transform: rotate(-14deg);
+  box-shadow: 0 2px 4px rgba(0,0,0,.6);
+}
+
+/* ------------------------------------------------------------- ПК с фото */
+.pc-stage {
+  --pc-w: min(760px, 92vw, 66vh);
+  position: absolute;
+  left: 50%;
+  bottom: 30%;
+  width: var(--pc-w);
+  height: calc(var(--pc-w) * 0.836);
+  transform: translateX(-50%);
+  filter: drop-shadow(0 26px 34px rgba(0,0,0,.8));
+  cursor: default;
+}
+.phase-room .pc-stage { cursor: pointer; }
+
+.pc-stage::before {
+  content: '';
+  position: absolute;
+  left: 1%; right: 1%; bottom: -2.2%;
+  height: 10%;
+  background: radial-gradient(ellipse at 50% 50%, rgba(0,0,0,.8), rgba(0,0,0,.45) 45%, transparent 72%);
+  filter: blur(7px);
+  z-index: -1;
+}
+
+.pc-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  user-select: none;
+  -webkit-user-drag: none;
+  filter: brightness(.72) contrast(1.06) saturate(.82) sepia(.06);
+  transition: filter 1.1s ease;
+}
+.phase-boot .pc-img { filter: brightness(.82) contrast(1.08) saturate(.9); }
+
+.pc-light {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(104deg, rgba(255, 186, 104, .22), transparent 46%),
+    linear-gradient(0deg, rgba(0,0,0,.42), transparent 52%),
+    radial-gradient(ellipse at 62% 18%, rgba(0,0,0,.28), transparent 58%);
+  mix-blend-mode: soft-light;
+  pointer-events: none;
+  z-index: 2;
+  -webkit-mask-image: url('../img/intro/pc-cutout-2x.png');
+  mask-image: url('../img/intro/pc-cutout-2x.png');
+  -webkit-mask-size: 100% 100%;
+  mask-size: 100% 100%;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+}
+
+.pc-halo {
+  position: absolute;
+  left: -14%; top: -8%;
+  width: 128%; height: 118%;
+  background: radial-gradient(ellipse at 42% 52%, rgba(255, 186, 96, .10), transparent 62%);
+  filter: blur(10px);
+  pointer-events: none;
+}
+.phase-boot .pc-halo {
+  background: radial-gradient(ellipse at 38% 46%, rgba(140, 255, 170, .16), transparent 60%);
+}
+
+/* экран монитора (координаты сняты с фото 500x418) */
+.pc-screen {
+  position: absolute;
+  left: 21.8%;
+  top: 21.05%;
+  width: 42.4%;
+  height: 39.2%;
+  overflow: hidden;
+  background: #05070a;
+  border-radius: 6% / 7%;
+  box-shadow:
+    inset 0 0 16px rgba(0,0,0,.95),
+    inset 0 0 0 1px rgba(0,0,0,.6);
+  z-index: 3;
+  transition: box-shadow .7s ease, background .7s ease;
+}
+.pc-screen.on {
+  background: #071009;
+  box-shadow:
+    inset 0 0 22px rgba(80, 190, 120, .28),
+    0 0 26px rgba(123, 216, 143, .35),
+    inset 0 0 0 1px rgba(0,0,0,.5);
+}
+.phase-zoom .pc-screen.on { box-shadow: 0 0 0 rgba(0,0,0,0), inset 0 0 0 rgba(0,0,0,0); }
+
+.crt-off {
+  position: absolute; inset: 0;
+  background:
+    radial-gradient(ellipse at 30% 22%, rgba(255,255,255,.10), transparent 52%),
+    linear-gradient(150deg, rgba(255,255,255,.05), transparent 45%);
+  transition: opacity .5s ease;
+  z-index: 4;
+}
+.pc-screen.on .crt-off { opacity: .18; }
+
+.crt-content {
+  position: absolute; inset: 0;
+  padding: 4% 5%;
+  opacity: 0;
+  transition: opacity .35s ease;
+  font-size: clamp(5px, 3.4cqw, 13px);
+  line-height: 1.35;
+  color: #b6ffc2;
+  text-shadow: 0 0 6px rgba(158,247,166,.8);
+}
+.pc-screen { container-type: inline-size; }
+.pc-screen.on .crt-content { opacity: 1; }
+
+.crt-head {
+  position: absolute;
+  left: 5%; right: 5%; top: 4%;
+  display: flex;
+  justify-content: space-between;
+  font-size: .85em;
+  letter-spacing: .06em;
+  color: #7fd48f;
+  border-bottom: 1px solid rgba(158,247,166,.25);
+  padding-bottom: 1%;
+}
+.crt-boot {
+  position: absolute;
+  left: 5%; right: 5%; top: 15%; bottom: 5%;
+  overflow: hidden;
+  white-space: pre-wrap;
+  transition: opacity .25s ease;
+}
+.boot-line { opacity: 0; animation: boot-in .28s ease forwards; white-space: nowrap; }
+@keyframes boot-in { from { opacity: 0; transform: translateX(-4px); } to { opacity: .88; transform: none; } }
+
+.crt-stats {
+  position: absolute;
+  left: 5%; right: 5%; top: 15%; bottom: 6%;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 1px;
+  font-size: .95em;
+  opacity: 0;
+  transition: opacity .3s ease;
+}
+.pc-screen.stats .crt-boot { opacity: 0; }
+.pc-screen.stats .crt-stats { opacity: 1; }
+.crt-stats .stat-row { opacity: 0; }
+.pc-screen.stats .crt-stats .stat-row { animation: boot-in .32s ease forwards; }
+.stat-row {
+  display: flex; justify-content: space-between; gap: 6px;
+  opacity: 0;
+  animation: boot-in .3s ease forwards;
+  border-bottom: 1px dashed rgba(158,247,166,.14);
+}
+.stat-label { color: #6fa777; letter-spacing: .03em; overflow: hidden; text-overflow: ellipsis; }
+.stat-value { color: #eaffd9; font-weight: bold; }
+
+.crt-iframe-wrap {
+  position: absolute; inset: 0;
+  opacity: 0;
+  transition: opacity .8s ease;
+  overflow: hidden;
+  background: #05070a;
+  z-index: 5;
+}
+.crt-iframe-wrap.ready { opacity: 1; }
+.intro-iframe {
+  position: absolute; top: 0; left: 0;
+  width: 1440px; height: 900px;
+  border: 0;
+  transform-origin: top left;
+  pointer-events: none;
+  background: #05070a;
+}
+
+.crt-scan {
+  position: absolute; inset: 0;
+  background: repeating-linear-gradient(180deg, rgba(0,0,0,.28) 0 1px, transparent 1px 3px);
+  opacity: .55;
+  pointer-events: none;
+  z-index: 6;
+}
+.crt-glare {
+  position: absolute; inset: 0;
+  background: radial-gradient(ellipse at 24% 16%, rgba(180,255,200,.10), transparent 46%);
+  pointer-events: none;
+  z-index: 7;
+}
+
+/* кнопка питания — hotspot по фото (вертикальная пилюля на башне) */
+.pc-power {
+  position: absolute;
+  left: 82.2%;
+  top: 57.5%;
+  width: 8.6%;
+  height: 17%;
+  background: transparent;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+  z-index: 8;
+  border-radius: 40%;
+}
+.pc-power:focus-visible { outline: 2px solid #7bd88f; outline-offset: 2px; }
+.pc-power:hover { background: radial-gradient(ellipse, rgba(123,216,143,.16), transparent 70%); }
+
+.pc-power-ring {
+  position: absolute;
+  left: 83.4%;
+  top: 59%;
+  width: 6%;
+  height: 12.5%;
+  border: 1px solid rgba(158,247,166,.55);
+  border-radius: 40%;
+  box-shadow: 0 0 14px rgba(123,216,143,.35);
+  animation: power-pulse 2.1s ease-in-out infinite;
+  pointer-events: none;
+  z-index: 7;
+}
+@keyframes power-pulse {
+  0%, 100% { opacity: .25; transform: scale(.96); }
+  50% { opacity: .9; transform: scale(1.06); }
+}
+
+.pc-power-hint {
+  position: absolute;
+  left: 102%;
+  top: 61%;
+  white-space: nowrap;
+  font-size: clamp(8px, 1.15vmin, 12px);
+  letter-spacing: .16em;
+  color: #8fd6a0;
+  text-shadow: 0 0 12px rgba(123,216,143,.5);
+  animation: hint-blink 2.2s ease-in-out infinite;
+  pointer-events: none;
+  z-index: 8;
+}
+.hint-key {
+  display: inline-block;
+  margin-right: .3em;
+  font-size: 1.25em;
+  color: #d9ffdf;
+}
+.pc-power-hint::before {
+  content: '';
+  position: absolute;
+  left: -14%;
+  top: 50%;
+  width: 12%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(143, 214, 160, .7));
+}
+@keyframes hint-blink { 0%, 100% { opacity: .35; } 50% { opacity: .95; } }
+
+/* ------------------------------------------------------------- мусор */
+.room-trash {
+  position: absolute;
+  left: 3%; bottom: 8%;
+  width: 22vmin; height: 16vmin;
+  min-width: 120px;
+  opacity: .75;
+  z-index: 2;
+  pointer-events: none;
+}
+.paper {
+  position: absolute;
+  background: linear-gradient(160deg, #b6b09c, #77715f);
+  box-shadow: 0 3px 6px rgba(0,0,0,.6);
+}
+.paper.p1 { left: 6%; bottom: 6%; width: 3.2vmin; height: 3.2vmin; border-radius: 46% 54% 58% 42%; transform: rotate(18deg); }
+.paper.p2 { left: 22%; bottom: 2%; width: 2.6vmin; height: 2.8vmin; border-radius: 55% 45% 40% 60%; transform: rotate(-24deg); }
+.paper.p3 { left: 39%; bottom: 10%; width: 2vmin; height: 2.2vmin; border-radius: 50%; transform: rotate(40deg); opacity: .8; }
+.can {
+  position: absolute; left: 52%; bottom: 3%;
+  width: 2.2vmin; height: 5vmin;
+  background: linear-gradient(90deg, #46523a, #74855a 40%, #333d2a);
+  border-radius: 2px;
+  transform: rotate(-14deg);
+  box-shadow: 0 4px 8px rgba(0,0,0,.6);
+}
+.cable {
+  position: absolute; left: 64%; bottom: 2%;
+  width: 26%; height: 10%;
+  border: 2px solid rgba(40, 46, 34, .9);
+  border-top-color: transparent;
+  border-radius: 0 0 50% 50%;
+  transform: rotate(10deg);
+}
+
+.intro-room::after {
+  content: '';
+  position: absolute; inset: 0;
+  pointer-events: none;
+  background: radial-gradient(ellipse at 50% 46%, transparent 40%, rgba(0,0,0,.55) 84%, rgba(0,0,0,.88) 100%);
+  z-index: 4;
+}
+
+.room-dust {
+  position: absolute; inset: 0;
+  background-image:
+    radial-gradient(circle, rgba(255,255,255,.10) 0 1px, transparent 1.4px),
+    radial-gradient(circle, rgba(255,255,255,.06) 0 1px, transparent 1.4px);
+  background-size: 140px 120px, 220px 190px;
+  background-position: 0 0, 70px 40px;
+  opacity: .45;
+  animation: dust-drift 26s linear infinite;
+  pointer-events: none;
+  z-index: 5;
+}
+@keyframes dust-drift {
+  from { background-position: 0 0, 70px 40px; }
+  to { background-position: 140px -120px, 210px -150px; }
+}
+
+/* ------------------------------------------------------------- веки */
+.intro-eyelids {
+  position: absolute; inset: 0;
+  pointer-events: none;
+  z-index: 20;
+}
+.intro-eyelids .lid {
+  position: absolute; left: -10%; width: 120%;
+  height: 54%;
+  background: #000;
+  transition: transform 1.5s cubic-bezier(.5, 0, .3, 1);
+}
+.intro-eyelids .lid.top { top: 0; border-radius: 0 0 50% 50% / 0 0 22% 22%; }
+.intro-eyelids .lid.bottom { bottom: 0; border-radius: 50% 50% 0 0 / 22% 22% 0 0; }
+
+.phase-room .intro-eyelids .lid.top,
+.phase-boot .intro-eyelids .lid.top,
+.phase-zoom .intro-eyelids .lid.top { transform: translateY(-96%); }
+.phase-room .intro-eyelids .lid.bottom,
+.phase-boot .intro-eyelids .lid.bottom,
+.phase-zoom .intro-eyelids .lid.bottom { transform: translateY(96%); }
+
+.intro-eye-slits {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9vmin;
+  z-index: 21;
+  pointer-events: none;
+}
+.eye-slit {
+  position: relative;
+  width: 16vmin;
+  min-width: 80px;
+  height: 5vmin;
+  min-height: 26px;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at 50% 50%, #eaffd9 0%, #9ef7a6 38%, #2f7c46 72%, rgba(10,20,12,.1) 88%, transparent 92%);
+  box-shadow: 0 0 34px rgba(123, 216, 143, .45), inset 0 0 12px rgba(0, 0, 0, .5);
+  transform: scaleY(0);
+  animation: eye-open 1.35s cubic-bezier(.2,.7,.3,1) .45s forwards,
+             eye-fade .55s ease 2.75s forwards;
+}
+.eye-slit::after {
+  content: '';
+  position: absolute;
+  left: 50%; top: 50%;
+  width: 22%; height: 72%;
+  transform: translate(-50%, -50%);
+  background: #050a06;
+  border-radius: 50%;
+  box-shadow: 0 0 10px rgba(0,0,0,.9), inset 0 0 4px #000;
+}
+@keyframes eye-open { from { transform: scaleY(.04); } to { transform: scaleY(1); } }
+@keyframes eye-fade { to { opacity: 0; } }
+
+.phase-room .intro-eye-slits,
+.phase-boot .intro-eye-slits,
+.phase-zoom .intro-eye-slits { display: none; }
+
+.intro-eyes-hint {
+  position: absolute; left: 0; right: 0; top: 68%;
+  transform: translateY(-50%);
+  text-align: center;
+  font-size: 11px;
+  letter-spacing: .42em;
+  color: #3f6b48;
+  animation: eyes-hint-blink 2.4s ease-in-out infinite;
+}
+@keyframes eyes-hint-blink { 0%,100% { opacity: .25; } 50% { opacity: .85; } }
+.phase-room .intro-eyes-hint,
+.phase-boot .intro-eyes-hint,
+.phase-zoom .intro-eyes-hint { display: none; }
+
+/* ------------------------------------------------------------- UI поверх */
+.intro-ui {
+  position: absolute; inset: auto 0 0 0;
+  padding: 14px 18px 18px;
+  background: linear-gradient(0deg, rgba(3,6,4,.92) 0%, rgba(3,6,4,.55) 55%, transparent 100%);
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+  z-index: 25;
+  pointer-events: none;
+}
+.intro-step {
+  font-size: 10px;
+  letter-spacing: .18em;
+  color: #4f9e63;
+  text-shadow: 0 0 10px rgba(123,216,143,.35);
+}
+.intro-actions {
+  display: flex; gap: 8px; align-items: center;
+  pointer-events: auto;
+}
+.intro-skip {
+  background: transparent;
+  border: 1px solid rgba(123,216,143,.35);
+  color: #6fa777;
+  font-family: 'Courier Prime', monospace;
+  font-size: 10px;
+  padding: 6px 10px;
+  cursor: pointer;
+}
+.intro-skip:hover { color: #c9ffd1; border-color: #7bd88f; }
+
+.intro-flash {
+  position: absolute; inset: 0;
+  background: #eafff0;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .3s ease;
+  z-index: 30;
+}
+.intro-flash.on { opacity: 1; }
+
+/* ------------------------------------------------------------- адаптив */
+@media (max-width: 720px) {
+  .pc-stage { --pc-w: min(94vw, 52vh); bottom: 34%; }
+  .room-desk { top: 66%; }
+  .room-poster { left: 4%; top: 6%; width: 26vw; }
+  .room-lamp { display: none; }
+  .room-trash { display: none; }
+  .intro-step { font-size: 9px; letter-spacing: .1em; }
+  .pc-power-hint { font-size: 9px; left: 50%; top: 103%; transform: translateX(-50%); }
+  .pc-power-hint::before { display: none; }
+  .crt-content { font-size: 6px; }
+  .crt-stats { font-size: 6px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .intro-camera, .intro-eyelids .lid, .intro-flash, .pc-img { transition: none !important; animation: none !important; }
+  .room-dust, .intro-eyes-hint, .pc-power-ring, .pc-power-hint { animation: none !important; }
+}
+
+/* ------------------------------------------------------------ стартовый экран интро */
+.intro-start {
+  position: absolute; inset: 0; z-index: 60; display: flex; align-items: center; justify-content: center;
+  background:
+    radial-gradient(ellipse at 50% 45%, rgba(30, 44, 30, .55), rgba(3, 4, 3, .96) 70%),
+    repeating-linear-gradient(0deg, rgba(0, 0, 0, .55) 0 2px, transparent 2px 4px);
+  transition: opacity .4s ease;
+}
+.intro-start.gone { opacity: 0; pointer-events: none; }
+.intro-start .is-frame { text-align: center; padding: 18px 22px; max-width: min(560px, 90vw); }
+.intro-start .is-title {
+  font-family: 'VT323', monospace; font-size: clamp(28px, 7vw, 54px); letter-spacing: .12em;
+  color: #9be8a8; text-shadow: 0 0 18px rgba(80, 220, 120, .45), 0 0 3px #000;
+}
+.intro-start .is-sub {
+  margin-top: 4px; font-family: 'Courier Prime', monospace; font-size: 10px; letter-spacing: .22em;
+  color: #6f9a76;
+}
+.intro-start .is-go {
+  margin-top: 26px; padding: 10px 26px; cursor: pointer;
+  font-family: 'Courier Prime', monospace; font-size: 14px; letter-spacing: .16em; font-weight: bold;
+  color: #04170a; background: linear-gradient(#8fe3a0, #4fae63);
+  border: 2px solid #14160f; box-shadow: 3px 3px 0 #14160f, 0 0 22px rgba(80, 220, 120, .35);
+}
+.intro-start .is-go:hover { background: linear-gradient(#b6f5c2, #63c877); }
+.intro-start .is-go:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 #14160f; }
+.intro-start .is-hint {
+  margin-top: 16px; font-family: 'Courier Prime', monospace; font-size: 9px; letter-spacing: .08em;
+  color: #54705a;
+}

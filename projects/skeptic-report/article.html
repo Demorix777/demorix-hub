@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>THE SKEPTIC REPORT // Статья архива</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=VT323&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/app.css">
+</head>
+<body class="p-1 sm:p-2.5 min-h-screen flex flex-col">
+
+  <div class="win-outset bg-[#c0c0c0] max-w-3xl mx-auto w-full mb-2 flex-1 flex flex-col">
+    <div class="title-bar-active px-2 py-1 flex justify-between items-center font-bold text-xs select-none">
+      <div class="flex items-center gap-1.5">
+        <span>📄</span>
+        <span id="artWindowTitle">TSR://ARTICLES/READER.EXE</span>
+      </div>
+      <div class="flex gap-1">
+        <a href="index.html" class="win-btn text-black no-underline px-2 py-0 text-[10px] leading-4">◀ В архив</a>
+        <button onclick="window.print()" class="win-btn text-black px-2 py-0 text-[10px] leading-4">🖨</button>
+      </div>
+    </div>
+
+    <div class="p-3 sm:p-5 flex-1">
+      <article class="paper-sheet p-4 sm:p-7 text-black max-w-none" id="articleSheet">
+        <div class="text-[10px] tracking-widest uppercase font-mono text-slate-600 border-b border-dashed border-slate-400 pb-1 mb-3">
+          ASTROPHYSICAL RESEARCH OUTPOST // ARCHIVE PUBLICATIONS
+        </div>
+        <div id="articleBodyOuter" class="font-console text-sm leading-relaxed">
+          <div class="animate-pulse text-slate-500">Загрузка документа...</div>
+        </div>
+
+        <div class="mt-6 pt-3 border-t-2 border-black flex flex-wrap justify-between items-end gap-2 text-[11px] font-mono">
+          <div>
+            <div class="text-slate-500 uppercase text-[9px]">Подпись редакции:</div>
+            <div class="italic font-bold" id="articleSignature">THE SKEPTIC REPORT // ARCHIVE</div>
+          </div>
+          <div class="text-right text-slate-600" id="articleMeta">—</div>
+        </div>
+      </article>
+
+      <div id="articleActions" class="mt-2 win-outset bg-[#c0c0c0] p-2 flex flex-wrap items-center gap-2 text-[11px]">
+        <span class="font-mono text-slate-600">ДЕЙСТВИЯ:</span>
+        <button id="btnRepost" class="win-btn px-2 py-0.5 font-bold" onclick="window.__toggleRepost && window.__toggleRepost()">⇄ Репостить</button>
+        <a id="lnkAuthor" href="#" class="win-btn text-black no-underline px-2 py-0.5 hidden">👤 Профиль автора</a>
+        <span id="repostState" class="text-[10px] font-mono text-slate-600"></span>
+      </div>
+
+      <div class="mt-2 flex justify-between items-center text-[10px] font-mono text-slate-700">
+        <a href="index.html" class="underline">← вернуться в терминал архива</a>
+        <span>THE SKEPTIC REPORT v2.0 // ARTICLE VIEWER</span>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="assets/js/config.js"></script>
+  <script src="assets/js/settings.js"></script>
+  <script src="assets/js/i18n-dict.js"></script>
+  <script src="assets/js/i18n.js"></script>
+  <script src="assets/js/audio.js"></script>
+  <script src="assets/js/seed.js"></script>
+  <script src="assets/js/store.js"></script>
+  <script src="assets/js/autotranslate.js"></script>
+  <script src="assets/js/article.js"></script>
+<script src="../../js/hub-back.js" defer></script>
+</body>
+</html>
