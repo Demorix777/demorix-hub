@@ -7,11 +7,11 @@ const I18N = {
     coffee: "купи мне кофе",
     eyebrow: "{{n}} проектов · 2025—2026",
     h1a: "Всё, что я собрал.",
-    h1b: "Нажми — откроется.",
-    lead: "Игры, сайты, десктопные приложения и моды. Браузерные открываются сразу, остальные — с описанием, стеком и тем, где их взять.",
+    h1b: "Нажми — расскажу, что это.",
+    lead: "Игры, сайты, приложения и моды. Клик по карточке открывает описание, стек и кнопку «Войти» или «Скачать».",
     search: "поиск по проектам…",
     empty: "Ничего не нашлось. Попробуй другое слово.",
-    foot: "Сайт-каталог: всё остальное — по клику на карточку.",
+    foot: "Каждая карточка открывает описание проекта.",
     all: "все",
     chips: { game: "игры", site: "сайты", app: "приложения", mod: "моды" },
     nouns: {
@@ -39,11 +39,11 @@ const I18N = {
     coffee: "buy me a coffee",
     eyebrow: "{{n}} projects · 2025—2026",
     h1a: "Everything I built.",
-    h1b: "Click it — it opens.",
-    lead: "Games, sites, desktop apps and mods. Browser ones open right away; the rest come with a description, stack and where to get them.",
+    h1b: "Click a card — I'll tell you what it is.",
+    lead: "Games, sites, apps and mods. A card opens the description, the stack and a button: enter, or download.",
     search: "search projects…",
     empty: "Nothing found. Try another word.",
-    foot: "A catalogue site: everything else is one click away.",
+    foot: "Every card opens the project description.",
     all: "all",
     chips: { game: "games", site: "sites", app: "apps", mod: "mods" },
     nouns: {
@@ -71,11 +71,11 @@ const I18N = {
     coffee: "invítame un café",
     eyebrow: "{{n}} proyectos · 2025—2026",
     h1a: "Todo lo que construí.",
-    h1b: "Pulsa y se abre.",
-    lead: "Juegos, sitios, apps de escritorio y mods. Los de navegador se abren al instante; el resto trae descripción, stack y dónde conseguirlo.",
+    h1b: "Pulsa una tarjeta y te cuento qué es.",
+    lead: "Juegos, sitios, apps y mods. La tarjeta abre la descripción, el stack y un botón: entrar o descargar.",
     search: "buscar proyectos…",
     empty: "No se encontró nada. Prueba otra palabra.",
-    foot: "Un catálogo: todo lo demás está a un clic.",
+    foot: "Un catálogo: cada tarjeta abre la descripción del proyecto.",
     all: "todos",
     chips: { game: "juegos", site: "sitios", app: "apps", mod: "mods" },
     nouns: {
@@ -162,12 +162,10 @@ function matches(p) {
 
 function cardHTML(p) {
   const loc = p[LANG] || p.ru;
-  const href = p.href || `project.html?p=${encodeURIComponent(p.slug)}`;
-  const ext = /^https?:\/\//i.test(href);
-  const dl = (typeof DOWNLOADS !== "undefined" && DOWNLOADS[p.slug]) || null;
+  const href = `project.html?p=${encodeURIComponent(p.slug)}`;
   return `
     <article class="card" data-slug="${p.slug}">
-      <a class="card-hit" href="${href}" aria-label="${esc(p.name)}"${ext ? ' target="_blank" rel="noopener"' : ""}></a>
+      <a class="card-hit" href="${href}" aria-label="${esc(p.name)}"></a>
       <div class="card-thumb">
         <img src="${p.thumb}" alt="${esc(p.name)}" loading="lazy" decoding="async">
         <span class="badge">${esc(kindLabel(p.kind))}</span>
@@ -180,10 +178,9 @@ function cardHTML(p) {
         </div>
         <p class="card-tag">${esc(loc.tag)}</p>
         <div class="card-foot">
-          <span>${esc(p.href ? t("open") : t("detail"))}</span>
+          <span>${esc(t("detail"))}</span>
           <span class="card-go">→</span>
         </div>
-        ${dl ? `<a class="dl" href="${dl.url}" target="_blank" rel="noopener" download>⤓ ${esc(dl.size)}</a>` : ""}
       </div>
     </article>`;
 }
@@ -317,4 +314,13 @@ document.addEventListener("keydown", (e) => {
 document.querySelectorAll(".lang button").forEach((b) => {
   b.classList.toggle("on", b.dataset.lang === LANG);
 });
+var firstVisitLang = !localStorage.getItem(STORE_KEY);
 setLang(LANG);
+
+if (firstVisitLang && window.openLangChooser) {
+  window.openLangChooser({
+    key: STORE_KEY,
+    accent: "#c8ff5e",
+    onPick: function (l) { setLang(l); }
+  });
+}

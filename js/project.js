@@ -3,7 +3,7 @@
 const T = {
   ru: {
     back: "← все проекты", about: "о проекте", what: "что внутри", stack: "стек",
-    openProject: "открыть проект", live: "живая версия", repo: "исходники", download: "скачать",
+    openProject: "войти", live: "живая версия", repo: "исходники", download: "скачать",
     localNote: "Проект живёт локально: сборка не выложена в открытый доступ. Описание и скриншоты — здесь, подробности по запросу.",
     notFound: "Такого проекта нет. Вернись к каталогу.",
     catalogue: "каталог проектов", coffee: "купи мне кофе",
@@ -11,7 +11,7 @@ const T = {
   },
   en: {
     back: "← all projects", about: "about", what: "what's inside", stack: "stack",
-    openProject: "open project", live: "live version", repo: "source", download: "download",
+    openProject: "enter", live: "live version", repo: "source", download: "download",
     localNote: "This project lives locally: the build is not public. Description and screenshots are here; details on request.",
     notFound: "No such project. Go back to the catalogue.",
     catalogue: "project catalogue", coffee: "buy me a coffee",
@@ -19,7 +19,7 @@ const T = {
   },
   es: {
     back: "← todos los proyectos", about: "sobre el proyecto", what: "qué incluye", stack: "stack",
-    openProject: "abrir proyecto", live: "versión en vivo", repo: "código", download: "descargar",
+    openProject: "entrar", live: "versión en vivo", repo: "código", download: "descargar",
     localNote: "El proyecto vive en local: la build no es pública. Aquí están la descripción y las capturas; detalles a pedido.",
     notFound: "Ese proyecto no existe. Vuelve al catálogo.",
     catalogue: "catálogo de proyectos", coffee: "invítame un café",
@@ -97,7 +97,7 @@ function paint() {
   const dl = (typeof DOWNLOADS !== "undefined" && DOWNLOADS[project.slug]) || null;
   const actions = [];
   if (dl) {
-    actions.push(`<a class="btn" href="${dl.url}" target="_blank" rel="noopener" download>${esc(s("download"))} · ${esc(dl.size)} ⤓</a>`);
+    actions.push(`<a class="btn" href="${dl.url}" target="_blank" rel="noopener" download>${esc(s("download"))} · ${esc(dl.size)}</a>`);
   }
   if (project.href) {
     const ext = /^https?:\/\//i.test(project.href);
@@ -105,7 +105,7 @@ function paint() {
   }
   (EXTRA_LINKS[project.slug] || []).forEach((l) => {
     const cls = l.key === "download" ? "btn" : "btn ghost";
-    actions.push(`<a class="${cls}" href="${l.url}" target="_blank" rel="noopener">${esc(s(l.key))} ↗</a>`);
+    actions.push(`<a class="${cls}" href="${l.url}" target="_blank" rel="noopener">${esc(s(l.key))}</a>`);
   });
   if (!project.href && !dl && !(EXTRA_LINKS[project.slug] || []).length) {
     actions.push(`<a class="btn ghost" href="./">${esc(s("back"))}</a>`);
@@ -140,3 +140,11 @@ document.querySelectorAll(".lang button").forEach((b) => {
 });
 
 paint();
+
+if (!localStorage.getItem("hub_lang") && window.openLangChooser) {
+  window.openLangChooser({
+    key: "hub_lang",
+    accent: "#c8ff5e",
+    onPick: function (l) { LANG = l; paint(); }
+  });
+}
