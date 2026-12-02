@@ -10,7 +10,7 @@ const PROJECTS = [
     year: "2026",
     status: "live",
     thumb: "assets/thumbs/chaos-chess.jpg",
-    href: "projects/chaos-chess/",
+    href: "https://demorix777.github.io/chaos-chess/",
     stack: ["HTML/CSS/JS", "Canvas", "WebAudio", "13 языков"],
     ru: {
       tag: "Шахматы, которые сходят с ума",
@@ -35,7 +35,7 @@ const PROJECTS = [
     year: "2026",
     status: "live",
     thumb: "assets/thumbs/skeptic-report.jpg",
-    href: "projects/skeptic-report/",
+    href: "https://demorix777.github.io/skeptic-report/",
     stack: ["HTML/CSS/JS", "Supabase", "Postgres + RLS", "Auth · Discord"],
     ru: {
       tag: "Архив полевых отчётов и досье",
@@ -60,7 +60,7 @@ const PROJECTS = [
     year: "2026",
     status: "wip",
     thumb: "assets/thumbs/signal.jpg",
-    href: "projects/signal/",
+    href: "https://demorix777.github.io/signal-receiver/",
     stack: ["HTML/CSS/JS", "WebAudio", "Node relay", "Source-стиль"],
     ru: {
       tag: "ARG-приёмник в стиле Source Engine",
@@ -85,7 +85,7 @@ const PROJECTS = [
     year: "2026",
     status: "live",
     thumb: "assets/thumbs/age-of-ai.jpg",
-    href: "projects/age-of-ai/",
+    href: "https://demorix777.github.io/age-of-ai/",
     stack: ["HTML/JS", "Leaflet", "World Bank data", "Esri tiles"],
     ru: {
       tag: "Глобальная стратегия на настоящей карте",
@@ -110,7 +110,7 @@ const PROJECTS = [
     year: "2026",
     status: "live",
     thumb: "assets/thumbs/faceit.jpg",
-    href: "projects/faceit/",
+    href: "https://demorix777.github.io/faceit-journey/",
     stack: ["JS", "SVG-графики", "FACEIT Data API v4", "Node"],
     ru: {
       tag: "Трекер пути до 10 LVL FACEIT",
@@ -135,7 +135,7 @@ const PROJECTS = [
     year: "2026",
     status: "live",
     thumb: "assets/thumbs/grind.jpg",
-    href: "projects/grind/",
+    href: "https://demorix777.github.io/demorix-grind/",
     stack: ["JS", "Steam Web API", "psnprofiles", "GitHub Actions"],
     ru: {
       tag: "Вся библиотека Steam и PSN в одной ленте",
@@ -160,7 +160,7 @@ const PROJECTS = [
     year: "2026",
     status: "live",
     thumb: "assets/thumbs/completionist.jpg",
-    href: "projects/completionist/",
+    href: "https://demorix777.github.io/completionist-site/",
     stack: ["HTML/CSS/JS", "Cloudflare Worker", "D1", "Steam OpenID"],
     ru: {
       tag: "Сайт трекера достижений Steam",

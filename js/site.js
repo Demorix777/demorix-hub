@@ -163,10 +163,11 @@ function matches(p) {
 function cardHTML(p) {
   const loc = p[LANG] || p.ru;
   const href = p.href || `project.html?p=${encodeURIComponent(p.slug)}`;
+  const ext = /^https?:\/\//i.test(href);
   const dl = (typeof DOWNLOADS !== "undefined" && DOWNLOADS[p.slug]) || null;
   return `
     <article class="card" data-slug="${p.slug}">
-      <a class="card-hit" href="${href}" aria-label="${esc(p.name)}"></a>
+      <a class="card-hit" href="${href}" aria-label="${esc(p.name)}"${ext ? ' target="_blank" rel="noopener"' : ""}></a>
       <div class="card-thumb">
         <img src="${p.thumb}" alt="${esc(p.name)}" loading="lazy" decoding="async">
         <span class="badge">${esc(kindLabel(p.kind))}</span>

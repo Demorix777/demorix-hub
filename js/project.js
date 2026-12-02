@@ -100,7 +100,8 @@ function paint() {
     actions.push(`<a class="btn" href="${dl.url}" target="_blank" rel="noopener" download>${esc(s("download"))} · ${esc(dl.size)} ⤓</a>`);
   }
   if (project.href) {
-    actions.push(`<a class="${dl ? "btn ghost" : "btn"}" href="${project.href}">${esc(s("openProject"))} →</a>`);
+    const ext = /^https?:\/\//i.test(project.href);
+    actions.push(`<a class="${dl ? "btn ghost" : "btn"}" href="${project.href}"${ext ? ' target="_blank" rel="noopener"' : ""}>${esc(s("openProject"))} →</a>`);
   }
   (EXTRA_LINKS[project.slug] || []).forEach((l) => {
     const cls = l.key === "download" ? "btn" : "btn ghost";
